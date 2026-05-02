@@ -38,8 +38,10 @@ import com.labnex.app.models.user.User;
 import com.labnex.app.models.users.Users;
 import com.labnex.app.models.wikis.CrudeWiki;
 import com.labnex.app.models.wikis.Wiki;
+
 import java.util.List;
 import java.util.Map;
+
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -70,7 +72,9 @@ public interface ApiInterface {
 	@GET("personal_access_tokens/self") // personal access token info
 	Call<PersonalAccessTokens> getPersonalAccessTokenInfo();
 
-	@GET("projects?owned=true") // get user projects
+	// @GET("projects?owned=true") // get user projects
+	@GET("projects")
+	// get all projects
 	Call<List<Projects>> getProjects(@Query("per_page") int per_page, @Query("page") int page);
 
 	@GET("users/{user_id}/starred_projects") // get user starred projects
