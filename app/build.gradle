@@ -20,7 +20,7 @@ android {
     flavorDimensions = ["default"]
     productFlavors {
         free {
-            applicationId "com.labnex.app"
+            applicationId "com.labnex.app.free"
         }
         premium {
             applicationId "com.labnex.app.premium"
