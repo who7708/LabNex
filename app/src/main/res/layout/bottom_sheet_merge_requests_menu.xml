@@ -57,6 +57,57 @@
         android:layout_marginEnd="@dimen/dimen8dp"
         android:layout_marginTop="@dimen/dimen32dp"
         android:layout_marginBottom="@dimen/dimen8dp"
+        android:text="@string/scope"
+        android:textSize="@dimen/dimen20sp" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="@dimen/dimen32dp"
+        android:layout_height="@dimen/dimen6dp"
+        android:layout_marginStart="@dimen/dimen8dp"
+        app:cardBackgroundColor="?attr/colorPrimary"
+        app:cardCornerRadius="@dimen/dimen4dp"
+        app:strokeWidth="@dimen/dimen0dp"
+        android:layout_marginBottom="@dimen/dimen16dp"
+        app:cardElevation="0dp" />
+
+    <com.google.android.material.chip.ChipGroup
+        android:id="@+id/merge_request_scope_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen8dp"
+        android:layout_marginEnd="@dimen/dimen8dp"
+        android:layout_marginTop="@dimen/dimen4dp"
+        android:layout_marginBottom="@dimen/dimen8dp"
+        app:singleSelection="true">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_scope_all"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/all"
+            android:checked="true" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_scope_created_by_me"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/created_by_me" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chip_scope_assigned_to_me"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/assigned_to_me" />
+
+    </com.google.android.material.chip.ChipGroup>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/dimen8dp"
+        android:layout_marginEnd="@dimen/dimen8dp"
+        android:layout_marginTop="@dimen/dimen32dp"
+        android:layout_marginBottom="@dimen/dimen8dp"
         android:text="@string/filter"
         android:textSize="@dimen/dimen20sp" />
 

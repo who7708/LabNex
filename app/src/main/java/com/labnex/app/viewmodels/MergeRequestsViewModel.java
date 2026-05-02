@@ -2,18 +2,22 @@ package com.labnex.app.viewmodels;
 
 import android.app.Activity;
 import android.content.Context;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
+
 import com.google.android.material.bottomappbar.BottomAppBar;
 import com.labnex.app.R;
 import com.labnex.app.adapters.MergeRequestsAdapter;
 import com.labnex.app.clients.RetrofitClient;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.models.merge_requests.MergeRequests;
+
 import java.util.ArrayList;
 import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -74,7 +78,7 @@ public class MergeRequestsViewModel extends ViewModel {
 			case "mr":
 				currentCall =
 						RetrofitClient.getApiInterface(ctx)
-								.getProjectMergeRequests(id, state, searchQuery, resultLimit, page);
+								.getProjectMergeRequests(id, state, searchQuery, scope, resultLimit, page);
 				break;
 			case "group":
 				currentCall =
@@ -149,7 +153,7 @@ public class MergeRequestsViewModel extends ViewModel {
 			case "mr":
 				currentCall =
 						RetrofitClient.getApiInterface(ctx)
-								.getProjectMergeRequests(id, state, searchQuery, resultLimit, page);
+								.getProjectMergeRequests(id, state, searchQuery, scope, resultLimit, page);
 				break;
 			case "group":
 				currentCall =

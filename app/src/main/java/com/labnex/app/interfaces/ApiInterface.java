@@ -285,6 +285,7 @@ public interface ApiInterface {
 			@Path("id") int id,
 			@Query("state") String state,
 			@Query("search") String search,
+			@Query("scope") String scope,
 			@Query("per_page") int per_page,
 			@Query("page") int page);
 

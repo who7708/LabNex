@@ -33,7 +33,7 @@ public class MergeRequestsActivity extends BaseActivity
 	private MergeRequestsAdapter adapter;
 	private int page = 1;
 	private int resultLimit;
-	private final String scope = "created_by_me";
+	private String scope;
 	private String source;
 	private int id;
 	public ProjectsContext projectsContext;
@@ -60,8 +60,10 @@ public class MergeRequestsActivity extends BaseActivity
 
 		if ("mr".equals(source)) {
 			projectsContext = ProjectsContext.fromIntent(getIntent());
+			scope = "all";
 		} else {
 			projectsContext = null;
+			scope = "created_by_me";
 		}
 
 		binding.bottomAppBar.setNavigationOnClickListener(bottomAppBar -> finish());
@@ -132,6 +134,32 @@ public class MergeRequestsActivity extends BaseActivity
 		bottomSheetDialog.setContentView(sheetBinding.getRoot());
 
 		sheetBinding.search.setText(searchQuery);
+
+		ChipGroup scopeChipGroup = sheetBinding.mergeRequestScopeChips;
+		if ("all".equals(scope)) {
+			sheetBinding.chipScopeAll.setChecked(true);
+		} else if ("created_by_me".equals(scope)) {
+			sheetBinding.chipScopeCreatedByMe.setChecked(true);
+		} else if ("assigned_to_me".equals(scope)) {
+			sheetBinding.chipScopeAssignedToMe.setChecked(true);
+		}
+
+		scopeChipGroup.setOnCheckedStateChangeListener(
+				(group, checkedIds) -> {
+					page = 1;
+					binding.progressBar.setVisibility(View.VISIBLE);
+					if (checkedIds.contains(R.id.chip_scope_all)) {
+						scope = "all";
+					} else if (checkedIds.contains(R.id.chip_scope_created_by_me)) {
+						scope = "created_by_me";
+					} else if (checkedIds.contains(R.id.chip_scope_assigned_to_me)) {
+						scope = "assigned_to_me";
+					}
+					searchQuery =
+							Objects.requireNonNull(sheetBinding.search.getText()).toString().trim();
+					fetchDataAsync(filter, searchQuery);
+					bottomSheetDialog.dismiss();
+				});
 
 		ChipGroup chipGroup = sheetBinding.mergeRequestFilterChips;
 		if ("opened".equals(filter)) {

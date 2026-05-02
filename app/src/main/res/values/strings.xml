@@ -161,6 +161,10 @@
     <string name="activity_updated_wiki_page">\@%1$s 更新了Wiki文档</string>
 
     <!-- merge requests -->
+    <string name="scope">范围</string>
+    <string name="all">全部</string>
+    <string name="created_by_me">我创建的</string>
+    <string name="assigned_to_me">分配给我的</string>
     <string name="activity_mr_approvals">审批：%1$d / %2$d</string>
     <string name="activity_mr_not_eligible">您不能批准此合并请求</string>
     <string name="mr_approve_failed">审批失败。您可能没有被授权批准此合并请求。</string>
