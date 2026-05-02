@@ -3,10 +3,15 @@ package com.labnex.app.bottomsheets;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.ViewModelProvider;
@@ -35,6 +40,8 @@ public class BranchesBottomSheet extends BottomSheetDialogFragment
 	private int projectId;
 	private String type;
 	private String source;
+	private List<com.labnex.app.models.branches.Branches> allBranchesList = new ArrayList<>();
+	private boolean isSearching = false;
 
 	// project detail interface
 	private static UpdateInterface UpdateInterface;
@@ -93,6 +100,23 @@ public class BranchesBottomSheet extends BottomSheetDialogFragment
 		bottomSheetBranchesBinding.rvList.setLayoutManager(new LinearLayoutManager(getContext()));
 		fetchBranches();
 
+		bottomSheetBranchesBinding.search.addTextChangedListener(
+				new TextWatcher() {
+					@Override
+					public void beforeTextChanged(
+							CharSequence s, int start, int count, int after) {}
+
+					@Override
+					public void onTextChanged(
+							CharSequence s, int start, int before, int count) {
+						String query = s.toString().trim().toLowerCase(Locale.getDefault());
+						filterBranches(query);
+					}
+
+					@Override
+					public void afterTextChanged(Editable s) {}
+				});
+
 		return bottomSheetBranchesBinding.getRoot();
 	}
 
@@ -131,6 +155,15 @@ public class BranchesBottomSheet extends BottomSheetDialogFragment
 											projectId,
 											bottomSheetBranchesBinding,
 											this);
+							adapter.setListUpdateListener(
+									updatedList -> {
+										if (!isSearching) {
+											allBranchesList.clear();
+											allBranchesList.addAll(updatedList);
+										}
+									});
+							allBranchesList.clear();
+							allBranchesList.addAll(listMain);
 							adapter.setLoadMoreListener(
 									new BranchesAdapter.OnLoadMoreListener() {
 
@@ -177,6 +210,34 @@ public class BranchesBottomSheet extends BottomSheetDialogFragment
 
 							bottomSheetBranchesBinding.progressBar.setVisibility(View.GONE);
 						});
+	}
+
+	private void filterBranches(String query) {
+		isSearching = !query.isEmpty();
+		adapter.setFiltering(isSearching);
+
+		if (!isSearching) {
+			adapter.updateList(allBranchesList);
+			updateEmptyState(adapter.getItemCount());
+			return;
+		}
+
+		List<com.labnex.app.models.branches.Branches> filtered = new ArrayList<>();
+		for (com.labnex.app.models.branches.Branches branch : allBranchesList) {
+			if (branch.getName().toLowerCase(Locale.getDefault()).contains(query)) {
+				filtered.add(branch);
+			}
+		}
+		adapter.updateList(filtered);
+		updateEmptyState(filtered.size());
+	}
+
+	private void updateEmptyState(int count) {
+		if (count > 0) {
+			bottomSheetBranchesBinding.nothingFoundFrame.getRoot().setVisibility(View.GONE);
+		} else {
+			bottomSheetBranchesBinding.nothingFoundFrame.getRoot().setVisibility(View.VISIBLE);
+		}
 	}
 
 	@NonNull @Override

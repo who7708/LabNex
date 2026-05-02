@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.labnex.app.R;
 import com.labnex.app.databinding.BottomSheetBranchesBinding;
 import com.labnex.app.models.branches.Branches;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -24,9 +25,15 @@ public class BranchesAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 	private boolean isLoading = false, isMoreDataAvailable = true;
 	private final BranchesAdapterListener branchesAdapterListener;
 	private final BottomSheetBranchesBinding bottomSheetBranchesBinding;
+	private boolean isFiltering = false;
+	private OnListUpdateListener listUpdateListener;
 
 	public interface BranchesAdapterListener {
 		void onClickItem(String branch);
+	}
+
+	public interface OnListUpdateListener {
+		void onListUpdated(List<Branches> list);
 	}
 
 	public BranchesAdapter(
@@ -54,6 +61,7 @@ public class BranchesAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 		if (position >= getItemCount() - 1
 				&& isMoreDataAvailable
 				&& !isLoading
+				&& !isFiltering
 				&& loadMoreListener != null) {
 			isLoading = true;
 			loadMoreListener.onLoadMore();
@@ -93,6 +101,17 @@ public class BranchesAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 	public void updateList(List<Branches> list_) {
 		list = list_;
 		notifyDataChanged();
+		if (listUpdateListener != null) {
+			listUpdateListener.onListUpdated(new ArrayList<>(list_));
+		}
+	}
+
+	public void setFiltering(boolean filtering) {
+		isFiltering = filtering;
+	}
+
+	public void setListUpdateListener(OnListUpdateListener listener) {
+		this.listUpdateListener = listener;
 	}
 
 	public abstract static class OnLoadMoreListener {
