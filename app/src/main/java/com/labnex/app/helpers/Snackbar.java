@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.util.TypedValue;
 import android.view.View;
+
 import com.labnex.app.R;
 
 /**
@@ -15,7 +16,6 @@ public class Snackbar {
 	static TypedValue snackbarOnContainer = new TypedValue();
 
 	public static void info(Context context, View view, String message) {
-
 		context.getTheme().resolveAttribute(R.attr.snackbarContainer, snackbarContainer, true);
 		context.getTheme().resolveAttribute(R.attr.snackbarOnContainer, snackbarOnContainer, true);
 

@@ -14,6 +14,7 @@ import com.labnex.app.models.issues.Issues;
 import com.labnex.app.models.labels.CrudeLabel;
 import com.labnex.app.models.labels.Labels;
 import com.labnex.app.models.merge_requests.CrudeMergeRequest;
+import com.labnex.app.models.merge_requests.MergeRequestChanges;
 import com.labnex.app.models.merge_requests.MergeRequests;
 import com.labnex.app.models.metadata.Metadata;
 import com.labnex.app.models.milestone.CrudeMilestone;
@@ -336,6 +337,18 @@ public interface ApiInterface {
 			@Path("merge_request_iid") int merge_request_iid,
 			@Query("per_page") int per_page,
 			@Query("page") int page);
+
+	@GET("projects/{id}/merge_requests/{merge_request_iid}/diffs")
+		// get merge request changes (includes diffs)
+	Call<List<Diff>> getMergeRequestDiffs(
+			@Path("id") int id,
+			@Path("merge_request_iid") int merge_request_iid);
+
+	@GET("projects/{id}/merge_requests/{merge_request_iid}/changes")
+		// get merge request changes (includes diffs)
+	Call<MergeRequestChanges> getMergeRequestChanges(
+			@Path("id") int id,
+			@Path("merge_request_iid") int merge_request_iid);
 
 	@PUT("projects/{id}/merge_requests/{merge_request_iid}/merge") // merge a merge request
 	Call<MergeRequests> mergeMergeRequest(

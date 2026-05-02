@@ -10,11 +10,13 @@ import android.view.View;
 import android.widget.CheckBox;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+
 import androidx.annotation.NonNull;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.core.text.HtmlCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
@@ -24,6 +26,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.labnex.app.R;
 import com.labnex.app.adapters.IssueNotesAdapter;
 import com.labnex.app.bottomsheets.CommentOnIssueBottomSheet;
+import com.labnex.app.bottomsheets.MergeRequestDiffsBottomSheet;
 import com.labnex.app.clients.RetrofitClient;
 import com.labnex.app.contexts.MergeRequestContext;
 import com.labnex.app.contexts.ProjectsContext;
@@ -44,10 +47,12 @@ import com.labnex.app.models.merge_requests.MergeRequests;
 import com.labnex.app.models.user.User;
 import com.labnex.app.viewmodels.IssueMrNotesViewModel;
 import com.vdurmont.emoji.EmojiParser;
+
 import java.time.OffsetDateTime;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -324,6 +329,19 @@ public class MergeRequestDetailActivity extends BaseActivity
 							"mergeRequestIid", mergeRequestContext.getMergeRequest().getIid());
 					intent.putExtra("projectId", projectId);
 					ctx.startActivity(intent);
+					bottomSheetDialog.dismiss();
+				});
+
+		sheetBinding.diffsItem.setOnClickListener(
+				v -> {
+					if (mergeRequestContext != null && mergeRequestContext.getProjects() != null && mergeRequestContext.getMergeRequest() != null) {
+						Bundle bsBundle = new Bundle();
+						bsBundle.putInt("projectId", projectId);
+						bsBundle.putInt("mergeRequestIid", mergeRequestContext.getMergeRequest().getIid());
+						MergeRequestDiffsBottomSheet bottomSheet = new MergeRequestDiffsBottomSheet();
+						bottomSheet.setArguments(bsBundle);
+						bottomSheet.show(getSupportFragmentManager(), "mergeRequestDiffsBottomSheet");
+					}
 					bottomSheetDialog.dismiss();
 				});
 
