@@ -201,7 +201,7 @@
     <string name="commit_message">提交消息</string>
     <string name="edit_commit_message">更新 %1$s</string>
     <string name="delete_commit_message">删除 %1$s</string>
-    <string name="delete_file_via_branch">The file has been sent for deletion via the %1$s branch</string>
+    <string name="delete_file_via_branch">文件已通过 %1$s 分支发送删除请求</string>
     <string name="file_content">文件内容</string>
     <string name="all_fields_are_required">必须填写所有字段</string>
     <string name="open_ce">在代码编辑器中打开</string>
@@ -211,7 +211,7 @@
     <string name="file_update">文件已经通过 %1$s 分支发送进行更新</string>
     <string name="home_screen">主屏幕</string>
     <string name="home_screen_dialog_title">选择主屏幕</string>
-    <string name="created_by">Created by %1$s %2$s</string>
+    <string name="created_by">由 %1$s 创建于 %2$s</string>
     <string name="select_template">选择一个模板</string>
     <string name="delete_snippet">删除代码片段</string>
     <string name="delete_snippet_confirmation">您确定要删除这个文件吗？此操作无法撤消。</string>
@@ -225,7 +225,7 @@
     <string name="file_deleted">文件已删除</string>
     <string name="snippet_created">代码片段创建成功</string>
     <string name="create_snippet_with_count">创建代码片段 (%1$d/10 文件)</string>
-    <string name="duplicate_file_name">Duplicate file names are not allowed</string>
+    <string name="duplicate_file_name">不允许重复的文件名</string>
     <string name="update_token">更新令牌</string>
     <string name="token_empty_error">令牌不能为空</string>
     <string name="account_not_found_error">未知账户，请重新登录。</string>
@@ -233,7 +233,7 @@
     <string name="token_expiry_warning_message">您的访问令牌即将过期, 现在更新它来阻止对您的干扰。</string>
     <string name="no_commit">无提交</string>
     <string name="author_committer_info">由%1$s创建，由%2$s、%3$s提交</string>
-    <string name="author_committer_info_no_commit">Created at %1$s</string>
+    <string name="author_committer_info_no_commit">创建于 %1$s</string>
     <string name="copy_commit_id">复制提交哈希</string>
     <string name="commit_id_copied">提交哈希已复制到剪贴板</string>
     <string name="new_tag">新标签</string>
@@ -242,10 +242,10 @@
     <string name="message_optional">信息 （可选）</string>
     <string name="tag_created">标签已创建</string>
     <string name="tag_name_empty">标签名不能为空</string>
-    <string name="ref_empty">Ref is required</string>
+    <string name="ref_empty">引用为必填项</string>
     <string name="tag_already_exists">标签已经存在</string>
     <string name="tag_ref_hint">提交哈希，另一个标签的名称，或分支名</string>
-    <string name="tag_ref_invalid">Target ref is invalid</string>
+    <string name="tag_ref_invalid">目标引用无效</string>
     <string name="delete_tag">删除标签</string>
     <string name="delete_tag_confirmation">您确定要删除标签 %1$s 吗？</string>
     <string name="tag_deleted">标签已删除</string>
@@ -266,51 +266,51 @@
     <string name="backup_success">备份创建成功</string>
     <string name="backup_failed">未能创建备份文件</string>
     <string name="import_success">数据已成功恢复</string>
-    <string name="import_failed">Failed to restore data from a backup file</string>
-    <string name="select_backup_file">Select backup file</string>
-    <string name="account_does_not_exist">No account exists in the app for %1$s. You can add one by tapping the Add account button.</string>
-    <string name="no_action_text">LabNex cannot handle the requested resource. You can open an issue in the project repository with details so we can improve it. Use the buttons below to return to the screen of your choice.</string>
-    <string name="go_to_app">Go to App</string>
-    <string name="how_to_get_access_token">How to get access token</string>
-    <string name="fetching_data">Fetching data</string>
-    <string name="active_today">Active today</string>
-    <string name="active_yesterday">Active yesterday</string>
+    <string name="import_failed">无法从备份文件恢复数据</string>
+    <string name="select_backup_file">选择备份文件</string>
+    <string name="account_does_not_exist">应用中不存在 %1$s 的账户。你可以点击添加账户按钮来添加一个。</string>
+    <string name="no_action_text">LabNex 无法处理请求的资源。你可以在项目仓库中提交 issue 并提供详细信息，以便我们改进。使用下方按钮返回你选择的界面。</string>
+    <string name="go_to_app">前往应用</string>
+    <string name="how_to_get_access_token">如何获取访问令牌</string>
+    <string name="fetching_data">正在获取数据</string>
+    <string name="active_today">今天活跃</string>
+    <string name="active_yesterday">昨天活跃</string>
     <plurals name="active_days_ago">
-        <item quantity="one">Active %d day ago</item>
-        <item quantity="other">Active %d days ago</item>
+        <item quantity="one">%d 天前活跃</item>
+        <item quantity="other">%d 天前活跃</item>
     </plurals>
     <plurals name="active_weeks_ago">
-        <item quantity="one">Active %d week ago</item>
-        <item quantity="other">Active %d weeks ago</item>
+        <item quantity="one">%d 周前活跃</item>
+        <item quantity="other">%d 周前活跃</item>
     </plurals>
     <plurals name="active_months_ago">
-        <item quantity="one">Active %d month ago</item>
-        <item quantity="other">Active %d months ago</item>
+        <item quantity="one">%d 个月前活跃</item>
+        <item quantity="other">%d 个月前活跃</item>
     </plurals>
-    <string name="member_since">Member since %s</string>
-    <string name="todo_list">To-Do List</string>
-    <string name="todo_empty_message">All caught up! No pending todos.</string>
-    <string name="mark_as_done">Mark as done</string>
-    <string name="todo_marked_done">Todo is masked as done</string>
-    <string name="todo_action_assigned">Assigned to you</string>
-    <string name="todo_action_marked">Marked</string>
-    <string name="todo_action_mentioned">Mentioned</string>
-    <string name="todo_action_build_failed">Build failed</string>
-    <string name="todo_action_approval_required">Approval required</string>
-    <string name="todo_action_unmergeable">Cannot be merged</string>
-    <string name="todo_action_directly_addressed">Directly addressed</string>
+    <string name="member_since">%s 加入</string>
+    <string name="todo_list">待办列表</string>
+    <string name="todo_empty_message">全部完成！没有待办事项。</string>
+    <string name="mark_as_done">标记为已完成</string>
+    <string name="todo_marked_done">待办已标记为完成</string>
+    <string name="todo_action_assigned">分配给你</string>
+    <string name="todo_action_marked">已标记</string>
+    <string name="todo_action_mentioned">被提及</string>
+    <string name="todo_action_build_failed">构建失败</string>
+    <string name="todo_action_approval_required">需要审批</string>
+    <string name="todo_action_unmergeable">无法合并</string>
+    <string name="todo_action_directly_addressed">直接提及</string>
 
     <!-- errors -->
-    <string name="generic_error">An unexpected error occurred</string>
+    <string name="generic_error">发生未知错误</string>
     <string name="browserOpenFailed">找不到应用程序打开此链接</string>
     <string name="gitlab_url_error">地址格式不正确</string>
-    <string name="gitlab_url_empty_error">GitLab URL cannot be empty</string>
-    <string name="gitlab_token_empty_error">Personal token cannot be empty</string>
-    <string name="gitlab_url_spaces_not_supported">GitLab URL cannot contain spaces</string>
-    <string name="gitlab_token_spaces_not_supported">Personal token cannot contain spaces</string>
-    <string name="gitlab_url_no_http_allowed">Please enter the GitLab URL without http:// or https://</string>
-    <string name="gitlab_url_missing_dot">GitLab URL must contain a dot (e.g., gitlab.com)</string>
-    <string name="gitlab_url_invalid_format">Invalid GitLab URL format</string>
+    <string name="gitlab_url_empty_error">GitLab 地址不能为空</string>
+    <string name="gitlab_token_empty_error">个人访问令牌不能为空</string>
+    <string name="gitlab_url_spaces_not_supported">GitLab 地址不能包含空格</string>
+    <string name="gitlab_token_spaces_not_supported">个人访问令牌不能包含空格</string>
+    <string name="gitlab_url_no_http_allowed">请输入不带 http:// 或 https:// 的 GitLab 地址</string>
+    <string name="gitlab_url_missing_dot">GitLab 地址必须包含点号（例如 gitlab.com）</string>
+    <string name="gitlab_url_invalid_format">GitLab 地址格式无效</string>
     <string name="version_unknown">检测到一个未知的GitLab 版本！</string>
     <string name="version_unsupported_old">检测到不支持的旧版本 （%1$s） 的 GitLab。请更新到最新稳定版。如果您继续，某些功能可能无法正常运行。</string>
     <string name="version_unsupported_new">检测到新的 GitLab 版本！请更新 LabNex！</string>
@@ -319,18 +319,18 @@
     <string name="generic_server_response_error">我们目前无法连接到服务器。请稍后再试</string>
     <string name="generic_api_error">GitLab 返回了一个错误。代码 %1$d</string>
     <string name="authorization_error">授权错误</string>
-    <string name="authorization_error_message">It seems that your personal access token has been revoked or is no longer valid.\n\nYou can click the Update button to update your personal access token.</string>
+    <string name="authorization_error_message">您的个人访问令牌似乎已被撤销或不再有效。\n\n您可以点击更新按钮来更新您的个人访问令牌。</string>
     <string name="group_name_required">组名是必填项</string>
     <string name="access_forbidden_403">不允许访问此请求</string>
     <string name="no_description">未提供描述</string>
-    <string name="no_files_snippet">No files found for this snippet</string>
-    <string name="file_content_error">Failed to load file content</string>
-    <string name="empty_file_content">File content cannot be empty</string>
-    <string name="branch_check_failed">Failed to check branch: %1$s</string>
-    <string name="branch_creation_failed">Failed to create branch: %1$s</string>
-    <string name="issue_detail_not_available">Issue details not available</string>
-    <string name="mr_detail_not_available">Merge request details not available</string>
-    <string name="project_info_not_available">Project information not available</string>
+    <string name="no_files_snippet">未找到此片段的文件</string>
+    <string name="file_content_error">加载文件内容失败</string>
+    <string name="empty_file_content">文件内容不能为空</string>
+    <string name="branch_check_failed">检查分支失败：%1$s</string>
+    <string name="branch_creation_failed">创建分支失败：%1$s</string>
+    <string name="issue_detail_not_available">议题详情不可用</string>
+    <string name="mr_detail_not_available">合并请求详情不可用</string>
+    <string name="project_info_not_available">项目信息不可用</string>
     <!-- errors -->
 
     <!-- generic copy -->
@@ -411,16 +411,16 @@
     <string name="approve">同意</string>
     <string name="refreshed">已刷新</string>
     <string name="ref">参考</string>
-    <string name="filter">Filter</string>
-    <string name="menu">Menu</string>
-    <string name="snippets">Snippets</string>
-    <string name="refresh">Refresh</string>
-    <string name="tags">Tags</string>
-    <string name="unknown">Unknown</string>
-    <string name="languages">Languages</string>
-    <string name="backup">Backup</string>
-    <string name="there">there</string>
+    <string name="filter">筛选</string>
+    <string name="menu">菜单</string>
+    <string name="snippets">片段</string>
+    <string name="refresh">刷新</string>
+    <string name="tags">标签</string>
+    <string name="unknown">未知</string>
+    <string name="languages">语言</string>
+    <string name="backup">备份</string>
+    <string name="there">此处</string>
     <string name="separator_dot" translatable="false">●</string>
-    <string name="plan">plan</string>
+    <string name="plan">套餐</string>
     <!-- generic copy -->
 </resources>
