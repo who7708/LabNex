@@ -11,11 +11,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -53,6 +55,7 @@ import com.labnex.app.models.merge_requests.MergeRequests;
 import com.labnex.app.models.todo.ToDoItem;
 import com.labnex.app.models.user.User;
 import com.labnex.app.viewmodels.TodoViewModel;
+
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -60,6 +63,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -222,7 +226,6 @@ public class HomeFragment extends Fragment {
 				view -> {
 					Intent intent = new Intent(ctx, MergeRequestsActivity.class);
 					intent.putExtra("source", "my_merge_requests");
-					intent.putExtra("id", 0);
 					ctx.startActivity(intent);
 				});
 

@@ -6,8 +6,10 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
+
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.chip.ChipGroup;
 import com.labnex.app.R;
@@ -17,6 +19,7 @@ import com.labnex.app.databinding.ActivityMergeRequestsBinding;
 import com.labnex.app.databinding.BottomSheetMergeRequestsMenuBinding;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.viewmodels.MergeRequestsViewModel;
+
 import java.util.Objects;
 
 /**
@@ -53,7 +56,7 @@ public class MergeRequestsActivity extends BaseActivity
 		if (getIntent().getStringExtra("source") != null) {
 			source = getIntent().getStringExtra("source");
 		}
-		id = getIntent().getIntExtra("id", 0);
+		id = getIntent().getIntExtra("projectId", 0);
 
 		if ("mr".equals(source)) {
 			projectsContext = ProjectsContext.fromIntent(getIntent());
