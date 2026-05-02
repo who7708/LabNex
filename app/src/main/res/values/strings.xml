@@ -11,9 +11,9 @@
     <string name="crowd_in_text" translatable="false">Crowdin</string>
 
     <string name="gitlab" translatable="false">GitLab</string>
-    <string name="private_placeholder" translatable="false">Private</string>
-    <string name="internal_placeholder" translatable="false">Internal</string>
-    <string name="public_placeholder" translatable="false">Public</string>
+    <string name="private_placeholder">私有</string>
+    <string name="internal_placeholder">内部</string>
+    <string name="public_placeholder">公开</string>
     <string name="gitlab_saas" translatable="false">GitLab SaaS</string>
     <string name="data_concatenate" translatable="false">%1$s - %2$s</string>
     <string name="single_string_conversion" translatable="false">%1$s</string>
@@ -23,14 +23,14 @@
     <string name="source_position" translatable="false">%1$d:%2$d</string>
     <string name="discord_user_profile_link" translatable="false">https://discord.com/users/%1$s</string>
     <string name="personal_access_token_helper_link" translatable="false">https://gitlab.com/-/user_settings/personal_access_tokens</string>
-    <string name="visibility_internal" translatable="false">Internal</string>
-    <string name="visibility_private" translatable="false">Private</string>
-    <string name="visibility_public" translatable="false">Public</string>
-    <string name="dark" translatable="false">Dark</string>
-    <string name="light" translatable="false">Light</string>
-    <string name="dynamic" translatable="false">Dynamic</string>
-    <string name="theme_system" translatable="false">System</string>
-    <string name="where_to_get_token_message" translatable="false"><![CDATA[• Log in to your account on your instance (GitLab, framagit, etc.).<br>• Click on your user profile picture, then go to Preferences.<br>• In the left side menu, click on Personal access tokens.<br>• Click on Add new token button.<br>• Enter token name and choose expiration date as long as possible.<br>• Check all of the scopes.<br><br>Once created, copy and paste or type the token in Personal access token input field.]]></string>
+    <string name="visibility_internal">内部</string>
+    <string name="visibility_private">私有</string>
+    <string name="visibility_public">公开</string>
+    <string name="dark">暗黑</string>
+    <string name="light">明亮</string>
+    <string name="dynamic">动态</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="where_to_get_token_message"><![CDATA[• 登录你的实例账户（GitLab、framagit 等）。<br>• 点击你的用户头像，然后进入偏好设置。<br>• 在左侧菜单中，点击个人访问令牌。<br>• 点击添加新令牌按钮。<br>• 输入令牌名称，并选择尽可能长的过期时间。<br>• 勾选所有权限范围。<br><br>创建完成后，复制并粘贴或手动输入令牌到个人访问令牌输入框中。]]></string>
     <!-- non translatable strings -->
 
     <string name="action_sign_in">登录</string>
