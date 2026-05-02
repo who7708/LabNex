@@ -2,17 +2,21 @@ package com.labnex.app.viewmodels;
 
 import android.app.Activity;
 import android.content.Context;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
+
 import com.google.android.material.bottomappbar.BottomAppBar;
 import com.labnex.app.R;
 import com.labnex.app.adapters.ProjectsAdapter;
 import com.labnex.app.clients.RetrofitClient;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.models.projects.Projects;
+
 import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -29,13 +33,14 @@ public class ProjectsViewModel extends ViewModel {
 			String source,
 			String mode,
 			int id,
+			String search,
 			int resultLimit,
 			int page,
 			Activity activity,
 			BottomAppBar bottomAppBar) {
 
 		projectsList = new MutableLiveData<>();
-		loadProjectsList(ctx, source, mode, id, resultLimit, page, activity, bottomAppBar);
+		loadProjectsList(ctx, source, mode, id, search, resultLimit, page, activity, bottomAppBar);
 
 		return projectsList;
 	}
@@ -45,6 +50,7 @@ public class ProjectsViewModel extends ViewModel {
 			String source,
 			String mode,
 			int id,
+			String search,
 			int resultLimit,
 			int page,
 			Activity activity,
@@ -55,11 +61,11 @@ public class ProjectsViewModel extends ViewModel {
 		if (source.equalsIgnoreCase("group") && mode.equalsIgnoreCase("single")) {
 			call = RetrofitClient.getApiInterface(ctx).getGroupProjects(id, resultLimit, page);
 		} else if (source.equalsIgnoreCase("starred")) {
-			call = RetrofitClient.getApiInterface(ctx).getStarredProjects(id, resultLimit, page);
+			call = RetrofitClient.getApiInterface(ctx).getStarredProjects(id, search, resultLimit, page);
 		} else if (source.equalsIgnoreCase("forks")) {
-			call = RetrofitClient.getApiInterface(ctx).getProjectForks(id, resultLimit, page);
+			call = RetrofitClient.getApiInterface(ctx).getProjectForks(id, search, resultLimit, page);
 		} else {
-			call = RetrofitClient.getApiInterface(ctx).getProjects(resultLimit, page);
+			call = RetrofitClient.getApiInterface(ctx).getProjects(search, resultLimit, page);
 		}
 
 		call.enqueue(
@@ -109,6 +115,7 @@ public class ProjectsViewModel extends ViewModel {
 			String source,
 			String mode,
 			int id,
+			String search,
 			int resultLimit,
 			int page,
 			ProjectsAdapter adapter,
@@ -118,11 +125,11 @@ public class ProjectsViewModel extends ViewModel {
 		Call<List<Projects>> call;
 
 		if (source.equalsIgnoreCase("starred")) {
-			call = RetrofitClient.getApiInterface(ctx).getStarredProjects(id, resultLimit, page);
+			call = RetrofitClient.getApiInterface(ctx).getStarredProjects(id, search, resultLimit, page);
 		} else if (source.equalsIgnoreCase("forks")) {
-			call = RetrofitClient.getApiInterface(ctx).getProjectForks(id, resultLimit, page);
+			call = RetrofitClient.getApiInterface(ctx).getProjectForks(id, search, resultLimit, page);
 		} else {
-			call = RetrofitClient.getApiInterface(ctx).getProjects(resultLimit, page);
+			call = RetrofitClient.getApiInterface(ctx).getProjects(search, resultLimit, page);
 		}
 
 		call.enqueue(

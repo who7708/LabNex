@@ -75,11 +75,17 @@ public interface ApiInterface {
 	// @GET("projects?owned=true") // get user projects
 	@GET("projects")
 	// get all projects
-	Call<List<Projects>> getProjects(@Query("per_page") int per_page, @Query("page") int page);
+	Call<List<Projects>> getProjects(
+			@Query("search") String search,
+			@Query("per_page") int per_page,
+			@Query("page") int page);
 
 	@GET("users/{user_id}/starred_projects") // get user starred projects
 	Call<List<Projects>> getStarredProjects(
-			@Path("user_id") int user_id, @Query("per_page") int per_page, @Query("page") int page);
+			@Path("user_id") int user_id,
+			@Query("search") String search,
+			@Query("per_page") int per_page,
+			@Query("page") int page);
 
 	// Group endpoints
 	@GET("groups") // get groups
@@ -268,7 +274,10 @@ public interface ApiInterface {
 
 	@GET("projects/{id}/forks") // get a project forks
 	Call<List<Projects>> getProjectForks(
-			@Path("id") int id, @Query("per_page") int per_page, @Query("page") int page);
+			@Path("id") int id,
+			@Query("search") String search,
+			@Query("per_page") int per_page,
+			@Query("page") int page);
 
 	// Merge request endpoints
 	@GET("projects/{id}/merge_requests") // get project merge requests

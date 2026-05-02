@@ -5,9 +5,11 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+
 import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -23,6 +25,7 @@ import com.labnex.app.helpers.TextDrawable.TextDrawable;
 import com.labnex.app.interfaces.BottomSheetListener;
 import com.labnex.app.models.groups.GroupsItem;
 import com.labnex.app.viewmodels.ProjectsViewModel;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 
@@ -204,6 +207,7 @@ public class GroupDetailActivity extends BaseActivity implements BottomSheetList
 						"group",
 						"single",
 						groupId,
+						"",
 						resultLimit,
 						page,
 						GroupDetailActivity.this,

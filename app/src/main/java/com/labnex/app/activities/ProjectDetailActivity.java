@@ -12,8 +12,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -44,6 +46,7 @@ import com.labnex.app.models.error.ErrorResponse;
 import com.labnex.app.models.projects.Projects;
 import com.labnex.app.models.repository.FileContents;
 import com.vdurmont.emoji.EmojiParser;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -51,6 +54,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -630,7 +634,7 @@ public class ProjectDetailActivity extends BaseActivity
 
 		Call<List<Projects>> call =
 				RetrofitClient.getApiInterface(ctx)
-						.getStarredProjects(getAccount().getUserInfo().getId(), 100, 1);
+						.getStarredProjects(getAccount().getUserInfo().getId(), "", 100, 1);
 
 		call.enqueue(
 				new Callback<>() {

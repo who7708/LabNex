@@ -4,14 +4,19 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.labnex.app.R;
 import com.labnex.app.adapters.ProjectsAdapter;
 import com.labnex.app.databinding.ActivityProjectsBinding;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.viewmodels.ProjectsViewModel;
+
 import java.util.Objects;
 
 /**
@@ -27,6 +32,9 @@ public class ProjectsActivity extends BaseActivity
 	private int resultLimit;
 	private int userId;
 	private String source;
+	private String searchQuery = "";
+	private final Handler searchHandler = new Handler(Looper.getMainLooper());
+	private Runnable searchRunnable;
 
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
@@ -81,6 +89,38 @@ public class ProjectsActivity extends BaseActivity
 										250));
 
 		fetchDataAsync();
+
+		binding.search.addTextChangedListener(
+				new TextWatcher() {
+
+					@Override
+					public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+					}
+
+					@Override
+					public void onTextChanged(CharSequence s, int start, int before, int count) {
+					}
+
+					@Override
+					public void afterTextChanged(Editable s) {
+
+						if (searchRunnable != null) {
+							searchHandler.removeCallbacks(searchRunnable);
+						}
+
+						searchRunnable =
+								() -> {
+									searchQuery = s.toString().trim();
+									page = 1;
+									if (adapter != null) {
+										adapter.clearAdapter();
+									}
+									fetchDataAsync();
+								};
+
+						searchHandler.postDelayed(searchRunnable, 400);
+					}
+				});
 	}
 
 	private void fetchDataAsync() {
@@ -91,6 +131,7 @@ public class ProjectsActivity extends BaseActivity
 						source,
 						"multi",
 						userId,
+						searchQuery,
 						resultLimit,
 						page,
 						ProjectsActivity.this,
@@ -111,6 +152,7 @@ public class ProjectsActivity extends BaseActivity
 													source,
 													"multi",
 													userId,
+													searchQuery,
 													resultLimit,
 													page,
 													adapter,
