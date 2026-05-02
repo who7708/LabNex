@@ -295,6 +295,24 @@ public class MergeRequestDetailActivity extends BaseActivity
 						mergeRequestContext.getMergeRequest().getSourceBranch(),
 						mergeRequestContext.getMergeRequest().getTargetBranch()));
 
+		// 卡片点击事件，查看mr的变更详情
+		activityMergeRequestDetailBinding.mergeInfoCard.setOnClickListener(
+				v -> {
+					if (mergeRequestContext != null
+							&& mergeRequestContext.getProjects() != null
+							&& mergeRequestContext.getMergeRequest() != null) {
+						Bundle bsBundle = new Bundle();
+						bsBundle.putInt("projectId", projectId);
+						bsBundle.putInt(
+								"mergeRequestIid",
+								mergeRequestContext.getMergeRequest().getIid());
+						MergeRequestDiffsBottomSheet bottomSheet = new MergeRequestDiffsBottomSheet();
+						bottomSheet.setArguments(bsBundle);
+						bottomSheet.show(
+								getSupportFragmentManager(), "mergeRequestDiffsBottomSheet");
+					}
+				});
+
 		getMergeRequestNotesData();
 
 		fetchApprovals();
