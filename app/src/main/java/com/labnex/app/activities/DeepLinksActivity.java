@@ -5,7 +5,9 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.LinearLayout;
+
 import androidx.annotation.NonNull;
+
 import com.labnex.app.R;
 import com.labnex.app.clients.RetrofitClient;
 import com.labnex.app.contexts.IssueContext;
@@ -16,13 +18,16 @@ import com.labnex.app.database.api.BaseApi;
 import com.labnex.app.database.api.UserAccountsApi;
 import com.labnex.app.database.models.UserAccount;
 import com.labnex.app.databinding.ActivityDeeplinksBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.Utils;
 import com.labnex.app.models.issues.Issues;
 import com.labnex.app.models.merge_requests.MergeRequests;
 import com.labnex.app.models.projects.Projects;
 import com.labnex.app.models.user.User;
 import com.labnex.app.views.LoadingDotsTextView;
+
 import java.util.List;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 
@@ -66,7 +71,7 @@ public class DeepLinksActivity extends BaseActivity {
 		// check for login
 		if (sharedPrefDB.getInt("currentActiveAccountId", -1) <= -1) {
 			Intent loginIntent = new Intent(ctx, SignInActivity.class);
-			loginIntent.putExtra("instanceUrl", data.getHost());
+			loginIntent.putExtra(Constants.INTENT_EXTRA_INSTANCE_URL, data.getHost());
 			ctx.startActivity(loginIntent);
 			finish();
 			return;
@@ -145,7 +150,7 @@ public class DeepLinksActivity extends BaseActivity {
 					int issueIid = Integer.parseInt(issueIdStr);
 					goToSpecificIssue(projectPathWithNamespace, issueIid);
 				} else {
-					goToProjectWithSection(projectPathWithNamespace, "issue");
+					goToProjectWithSection(projectPathWithNamespace, Constants.SOURCE_ISSUE);
 				}
 			} else if ("merge_requests".equals(sectionType)) {
 				String mrIdStr = pathSegments.get(4);
@@ -153,7 +158,7 @@ public class DeepLinksActivity extends BaseActivity {
 					int mergeRequestIid = Integer.parseInt(mrIdStr);
 					goToSpecificMergeRequest(projectPathWithNamespace, mergeRequestIid);
 				} else {
-					goToProjectWithSection(projectPathWithNamespace, "merge_request");
+					goToProjectWithSection(projectPathWithNamespace, Constants.SOURCE_MERGE_REQUEST);
 				}
 			} else {
 				goToProject(projectPathWithNamespace);
@@ -188,13 +193,13 @@ public class DeepLinksActivity extends BaseActivity {
 							Issues issue = response.body();
 							loadUserInfoAndOpenIssueDirectly(project, issue);
 						} else {
-							goToProjectWithSection(project, "issue");
+							goToProjectWithSection(project, Constants.SOURCE_ISSUE);
 						}
 					}
 
 					@Override
 					public void onFailure(@NonNull Call<Issues> call, @NonNull Throwable t) {
-						goToProjectWithSection(project, "issue");
+						goToProjectWithSection(project, Constants.SOURCE_ISSUE);
 					}
 				});
 	}
@@ -221,13 +226,13 @@ public class DeepLinksActivity extends BaseActivity {
 							MergeRequests mergeRequest = response.body();
 							loadUserInfoAndOpenMergeRequestDirectly(project, mergeRequest);
 						} else {
-							goToProjectWithSection(project, "merge_request");
+							goToProjectWithSection(project, Constants.SOURCE_MERGE_REQUEST);
 						}
 					}
 
 					@Override
 					public void onFailure(@NonNull Call<MergeRequests> call, @NonNull Throwable t) {
-						goToProjectWithSection(project, "merge_request");
+						goToProjectWithSection(project, Constants.SOURCE_MERGE_REQUEST);
 					}
 				});
 	}
@@ -271,8 +276,8 @@ public class DeepLinksActivity extends BaseActivity {
 
 					Intent projectIntent =
 							projectContext.getIntent(ctx, ProjectDetailActivity.class);
-					projectIntent.putExtra("goToSection", "yes");
-					projectIntent.putExtra("goToSectionType", sectionType);
+					projectIntent.putExtra(Constants.INTENT_EXTRA_GO_TO_SECTION, Constants.VALUE_YES);
+					projectIntent.putExtra(Constants.INTENT_EXTRA_GO_TO_SECTION_TYPE, sectionType);
 					ctx.startActivity(projectIntent);
 					finish();
 				});
@@ -287,9 +292,9 @@ public class DeepLinksActivity extends BaseActivity {
 		ctx.startActivity(projectIntent);
 
 		Intent issuesIntent = new Intent(ctx, IssuesActivity.class);
-		issuesIntent.putExtra("project", projectContext);
-		issuesIntent.putExtra("source", "project");
-		issuesIntent.putExtra("id", projectContext.getProjectId());
+		issuesIntent.putExtra(Constants.INTENT_EXTRA_PROJECT, projectContext);
+		issuesIntent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_PROJECT);
+		issuesIntent.putExtra(Constants.INTENT_EXTRA_ID, projectContext.getProjectId());
 		ctx.startActivity(issuesIntent);
 
 		IssueContext issueContext = new IssueContext(issue, projectContext);
@@ -308,9 +313,9 @@ public class DeepLinksActivity extends BaseActivity {
 		ctx.startActivity(projectIntent);
 
 		Intent mrIntent = new Intent(ctx, MergeRequestsActivity.class);
-		mrIntent.putExtra("project", projectContext);
-		mrIntent.putExtra("source", "mr");
-		mrIntent.putExtra("projectId", projectContext.getProjectId());
+		mrIntent.putExtra(Constants.INTENT_EXTRA_PROJECT, projectContext);
+		mrIntent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MR);
+		mrIntent.putExtra(Constants.INTENT_EXTRA_PROJECT_ID, projectContext.getProjectId());
 		ctx.startActivity(mrIntent);
 
 		MergeRequestContext mrContext = new MergeRequestContext(mergeRequest, projectContext);
@@ -407,8 +412,8 @@ public class DeepLinksActivity extends BaseActivity {
 		viewBinding.addNewAccount.setOnClickListener(
 				addNewAccount -> {
 					Intent accountIntent = new Intent(ctx, SignInActivity.class);
-					accountIntent.putExtra("instanceUrl", data.getHost());
-					accountIntent.putExtra("source", "add_account");
+					accountIntent.putExtra(Constants.INTENT_EXTRA_INSTANCE_URL, data.getHost());
+					accountIntent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_ADD_ACCOUNT);
 					startActivity(accountIntent);
 					finish();
 				});

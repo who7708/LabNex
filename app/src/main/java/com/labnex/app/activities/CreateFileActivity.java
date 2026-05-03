@@ -4,9 +4,11 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.labnex.app.R;
 import com.labnex.app.bottomsheets.BranchesBottomSheet;
@@ -15,13 +17,17 @@ import com.labnex.app.contexts.ProjectsContext;
 import com.labnex.app.database.api.BaseApi;
 import com.labnex.app.database.api.ProjectsApi;
 import com.labnex.app.databinding.ActivityCreateFileBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.interfaces.BottomSheetListener;
 import com.labnex.app.models.branches.Branches;
 import com.labnex.app.models.repository.CrudeFile;
 import com.labnex.app.models.repository.FileContents;
-import java.util.Objects;
+
 import org.apache.commons.io.FilenameUtils;
+
+import java.util.Objects;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 
@@ -46,7 +52,7 @@ public class CreateFileActivity extends BaseActivity
 							Intent data = result.getData();
 							assert data != null;
 							binding.fileContent.setText(
-									data.getStringExtra("fileContentFromActivity"));
+									data.getStringExtra(Constants.INTENT_EXTRA_FILE_CONTENT_FROM_ACTIVITY));
 						}
 					});
 
@@ -67,14 +73,14 @@ public class CreateFileActivity extends BaseActivity
 		binding = ActivityCreateFileBinding.inflate(getLayoutInflater());
 		setContentView(binding.getRoot());
 
-		mode = getIntent().getStringExtra("mode");
+		mode = getIntent().getStringExtra(Constants.INTENT_EXTRA_MODE);
 		if (mode == null) mode = "create";
 
 		projectsContext = ProjectsContext.fromIntent(getIntent());
 		if (projectsContext == null) {
-			projectId = getIntent().getIntExtra("projectId", -1);
-			String projectName = getIntent().getStringExtra("projectName");
-			String path = getIntent().getStringExtra("path");
+			projectId = getIntent().getIntExtra(Constants.INTENT_EXTRA_PROJECT_ID, -1);
+			String projectName = getIntent().getStringExtra(Constants.INTENT_EXTRA_PROJECT_NAME);
+			String path = getIntent().getStringExtra(Constants.INTENT_EXTRA_PATH);
 			if (projectId == -1 || projectName == null || path == null) {
 				// Fetch from database if extras are missing
 				ProjectsApi projectsApi = BaseApi.getInstance(ctx, ProjectsApi.class);
@@ -96,9 +102,9 @@ public class CreateFileActivity extends BaseActivity
 		Bundle bsBundle = new Bundle();
 		BranchesBottomSheet.setCreateFileUpdateListener(CreateFileActivity.this);
 
-		originalFilename = getIntent().getStringExtra("filename");
-		originalBranch = getIntent().getStringExtra("branch");
-		String fileContent = getIntent().getStringExtra("fileContent");
+		originalFilename = getIntent().getStringExtra(Constants.INTENT_EXTRA_FILENAME);
+		originalBranch = getIntent().getStringExtra(Constants.INTENT_EXTRA_BRANCH);
+		String fileContent = getIntent().getStringExtra(Constants.INTENT_EXTRA_FILE_CONTENT);
 
 		if ("edit".equals(mode)) {
 			binding.bottomBarTitleText.setText(
@@ -136,9 +142,9 @@ public class CreateFileActivity extends BaseActivity
 		binding.chooseBranch.setOnClickListener(
 				branches -> {
 					if (!"delete".equals(mode)) {
-						bsBundle.putInt("projectId", projectId);
-						bsBundle.putString("source", "create_file");
-						bsBundle.putString("type", mode);
+						bsBundle.putInt(Constants.INTENT_EXTRA_PROJECT_ID, projectId);
+						bsBundle.putString(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_CREATE_FILE);
+						bsBundle.putString(Constants.INTENT_EXTRA_TYPE, mode);
 						BranchesBottomSheet bottomSheet = new BranchesBottomSheet();
 						bottomSheet.setArguments(bsBundle);
 						bottomSheet.show(
@@ -429,11 +435,11 @@ public class CreateFileActivity extends BaseActivity
 								Intent intent =
 										projectsContext.getIntent(
 												ctx, CreateMergeRequestActivity.class);
-								intent.putExtra("sourceBranch", branch);
-								intent.putExtra("mrTitle", mrTitle);
-								intent.putExtra("fromCreateFile", true);
-								intent.putExtra("projectName", projectsContext.getProjectName());
-								intent.putExtra("path", projectsContext.getPath());
+								intent.putExtra(Constants.INTENT_EXTRA_SOURCE_BRANCH, branch);
+								intent.putExtra(Constants.INTENT_EXTRA_MR_TITLE, mrTitle);
+								intent.putExtra(Constants.INTENT_EXTRA_FROM_CREATE_FILE, true);
+								intent.putExtra(Constants.INTENT_EXTRA_PROJECT_NAME, projectsContext.getProjectName());
+								intent.putExtra(Constants.INTENT_EXTRA_PATH, projectsContext.getPath());
 								startActivity(intent);
 							}
 							finish();
@@ -485,11 +491,11 @@ public class CreateFileActivity extends BaseActivity
 					"edit".equals(mode) ? "updated" : "created", branch);
 			if (createMergeRequest) {
 				Intent intent = projectsContext.getIntent(ctx, CreateMergeRequestActivity.class);
-				intent.putExtra("sourceBranch", branch);
-				intent.putExtra("mrTitle", mrTitle);
-				intent.putExtra("projectName", projectsContext.getProjectName());
-				intent.putExtra("path", projectsContext.getPath());
-				intent.putExtra("fromCreateFile", true);
+				intent.putExtra(Constants.INTENT_EXTRA_SOURCE_BRANCH, branch);
+				intent.putExtra(Constants.INTENT_EXTRA_MR_TITLE, mrTitle);
+				intent.putExtra(Constants.INTENT_EXTRA_PROJECT_NAME, projectsContext.getProjectName());
+				intent.putExtra(Constants.INTENT_EXTRA_PATH, projectsContext.getPath());
+				intent.putExtra(Constants.INTENT_EXTRA_FROM_CREATE_FILE, true);
 				startActivity(intent);
 			}
 			finish();
@@ -508,8 +514,8 @@ public class CreateFileActivity extends BaseActivity
 	public void launchCodeEditorActivityForResult(String fileContent, String fileExtension) {
 
 		Intent intent = new Intent(this, CodeEditorActivity.class);
-		intent.putExtra("fileExtension", fileExtension);
-		intent.putExtra("fileContent", fileContent);
+		intent.putExtra(Constants.INTENT_EXTRA_FILE_EXTENSION, fileExtension);
+		intent.putExtra(Constants.INTENT_EXTRA_FILE_CONTENT, fileContent);
 		codeEditorActivityResultLauncher.launch(intent);
 	}
 

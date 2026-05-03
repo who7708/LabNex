@@ -2,7 +2,9 @@ package com.labnex.app.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+
 import androidx.annotation.NonNull;
+
 import com.labnex.app.R;
 import com.labnex.app.bottomsheets.BranchesBottomSheet;
 import com.labnex.app.clients.RetrofitClient;
@@ -10,12 +12,15 @@ import com.labnex.app.contexts.ProjectsContext;
 import com.labnex.app.database.api.BaseApi;
 import com.labnex.app.database.api.ProjectsApi;
 import com.labnex.app.databinding.ActivityCreateMergeRequestBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.helpers.api.TemplateFetcher;
 import com.labnex.app.interfaces.BottomSheetListener;
 import com.labnex.app.models.merge_requests.CrudeMergeRequest;
 import com.labnex.app.models.merge_requests.MergeRequests;
+
 import java.util.Objects;
+
 import retrofit2.Call;
 import retrofit2.Callback;
 
@@ -52,9 +57,9 @@ public class CreateMergeRequestActivity extends BaseActivity
 
 		projectsContext = ProjectsContext.fromIntent(getIntent());
 		if (projectsContext == null) {
-			projectId = getIntent().getIntExtra("projectId", -1);
-			String projectName = getIntent().getStringExtra("projectName");
-			String path = getIntent().getStringExtra("path");
+			projectId = getIntent().getIntExtra(Constants.INTENT_EXTRA_PROJECT_ID, -1);
+			String projectName = getIntent().getStringExtra(Constants.INTENT_EXTRA_PROJECT_NAME);
+			String path = getIntent().getStringExtra(Constants.INTENT_EXTRA_PATH);
 			if (projectId == -1 || projectName == null || path == null) {
 				ProjectsApi projectsApi = BaseApi.getInstance(ctx, ProjectsApi.class);
 				assert projectsApi != null;
@@ -73,9 +78,9 @@ public class CreateMergeRequestActivity extends BaseActivity
 		projectId = projectsContext.getProjectId();
 
 		Intent intent = getIntent();
-		sourceBranch = intent.getStringExtra("sourceBranch");
-		String mrTitle = intent.getStringExtra("mrTitle");
-		isFromCreateFile = intent.getBooleanExtra("fromCreateFile", false);
+		sourceBranch = intent.getStringExtra(Constants.INTENT_EXTRA_SOURCE_BRANCH);
+		String mrTitle = intent.getStringExtra(Constants.INTENT_EXTRA_MR_TITLE);
+		isFromCreateFile = intent.getBooleanExtra(Constants.INTENT_EXTRA_FROM_CREATE_FILE, false);
 		if (sourceBranch != null) {
 			binding.sourceBranch.setText(sourceBranch);
 		}
@@ -97,18 +102,18 @@ public class CreateMergeRequestActivity extends BaseActivity
 
 		binding.targetBranch.setOnClickListener(
 				target -> {
-					bsBundle.putInt("projectId", projectId);
-					bsBundle.putString("type", "target");
-					bsBundle.putString("source", "create_mr");
+					bsBundle.putInt(Constants.INTENT_EXTRA_PROJECT_ID, projectId);
+					bsBundle.putString(Constants.INTENT_EXTRA_TYPE, Constants.TYPE_TARGET);
+					bsBundle.putString(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_CREATE_MR);
 					BranchesBottomSheet bottomSheet = new BranchesBottomSheet();
 					bottomSheet.setArguments(bsBundle);
 					bottomSheet.show(getSupportFragmentManager(), "branchesBottomSheet");
 				});
 		binding.sourceBranch.setOnClickListener(
 				source -> {
-					bsBundle.putInt("projectId", projectId);
-					bsBundle.putString("type", "source");
-					bsBundle.putString("source", "create_mr");
+					bsBundle.putInt(Constants.INTENT_EXTRA_PROJECT_ID, projectId);
+					bsBundle.putString(Constants.INTENT_EXTRA_TYPE, Constants.TYPE_SOURCE);
+					bsBundle.putString(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_CREATE_MR);
 					BranchesBottomSheet bottomSheet = new BranchesBottomSheet();
 					bottomSheet.setArguments(bsBundle);
 					bottomSheet.show(getSupportFragmentManager(), "branchesBottomSheet");
@@ -192,8 +197,8 @@ public class CreateMergeRequestActivity extends BaseActivity
 							if (isFromCreateFile) {
 								Intent intent =
 										projectsContext.getIntent(ctx, MergeRequestsActivity.class);
-								intent.putExtra("projectName", projectsContext.getProjectName());
-								intent.putExtra("path", projectsContext.getPath());
+								intent.putExtra(Constants.INTENT_EXTRA_PROJECT_NAME, projectsContext.getProjectName());
+								intent.putExtra(Constants.INTENT_EXTRA_PATH, projectsContext.getPath());
 								startActivity(intent);
 							} else {
 								UpdateInterface.updateDataListener("created");

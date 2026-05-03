@@ -16,9 +16,11 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.view.View;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.biometric.BiometricManager;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.card.MaterialCardView;
@@ -32,11 +34,12 @@ import com.labnex.app.database.db.LabNexDatabase;
 import com.labnex.app.database.models.UserAccount;
 import com.labnex.app.databinding.ActivityAppSettingsBinding;
 import com.labnex.app.helpers.AppSettingsInit;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.SharedPrefDB;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.helpers.Utils;
 import com.labnex.app.interfaces.BottomSheetListener;
-import io.mikael.urlbuilder.UrlBuilder;
+
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -49,6 +52,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Locale;
+
+import io.mikael.urlbuilder.UrlBuilder;
 
 /**
  * @author mmarif
@@ -155,8 +160,8 @@ public class AppSettingsActivity extends BaseActivity
 						profile -> {
 							Intent intent =
 									new Intent(AppSettingsActivity.this, ProfileActivity.class);
-							intent.putExtra("source", "app_settings");
-							intent.putExtra("userId", getAccount().getUserInfo().getId());
+							intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_APP_SETTINGS);
+							intent.putExtra(Constants.INTENT_EXTRA_USER_ID, getAccount().getUserInfo().getId());
 							AppSettingsActivity.this.startActivity(intent);
 						});
 			}
@@ -198,14 +203,14 @@ public class AppSettingsActivity extends BaseActivity
 		Bundle bsBundle = new Bundle();
 		binding.accountsSheetLayout.setOnClickListener(
 				accounts -> {
-					bsBundle.putString("source", "accounts");
+					bsBundle.putString(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_ACCOUNTS);
 					AppSettingsBottomSheet bottomSheet = new AppSettingsBottomSheet();
 					bottomSheet.setArguments(bsBundle);
 					bottomSheet.show(getSupportFragmentManager(), "accountsBottomSheet");
 				});
 
-		if (getIntent().getBooleanExtra("openAccountsBottomSheet", false)) {
-			bsBundle.putString("source", "accounts");
+		if (getIntent().getBooleanExtra(Constants.INTENT_EXTRA_OPEN_ACCOUNTS_BOTTOM_SHEET, false)) {
+			bsBundle.putString(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_ACCOUNTS);
 			AppSettingsBottomSheet bottomSheet = new AppSettingsBottomSheet();
 			bottomSheet.setArguments(bsBundle);
 			bottomSheet.show(getSupportFragmentManager(), "accountsBottomSheet");

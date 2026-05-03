@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.labnex.app.R;
 import com.labnex.app.adapters.ProjectsAdapter;
 import com.labnex.app.databinding.ActivityProjectsBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.viewmodels.ProjectsViewModel;
 
@@ -50,18 +51,18 @@ public class ProjectsActivity extends BaseActivity
 		resultLimit = getAccount().getMaxPageLimit();
 		userId = getAccount().getUserId();
 
-		if (getIntent().getStringExtra("source") != null) {
+		if (getIntent().getStringExtra(Constants.INTENT_EXTRA_SOURCE) != null) {
 
-			source = getIntent().getStringExtra("source");
+			source = getIntent().getStringExtra(Constants.INTENT_EXTRA_SOURCE);
 
-			if (Objects.requireNonNull(source).equalsIgnoreCase("starred")) {
+			if (Objects.requireNonNull(source).equalsIgnoreCase(Constants.SOURCE_STARRED)) {
 				binding.projectsText.setText(R.string.starred_projects);
 			}
 
-			if (Objects.requireNonNull(source).equalsIgnoreCase("forks")) {
+			if (Objects.requireNonNull(source).equalsIgnoreCase(Constants.SOURCE_FORKS)) {
 				binding.newProject.setVisibility(View.GONE);
 				binding.projectsText.setText(R.string.forks);
-				userId = getIntent().getIntExtra("projectId", 0);
+				userId = getIntent().getIntExtra(Constants.INTENT_EXTRA_PROJECT_ID, 0);
 			}
 		}
 

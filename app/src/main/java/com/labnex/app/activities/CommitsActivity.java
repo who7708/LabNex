@@ -4,11 +4,14 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
 import com.labnex.app.adapters.CommitsAdapter;
 import com.labnex.app.contexts.ProjectsContext;
 import com.labnex.app.databinding.ActivityCommitsBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.interfaces.BottomSheetListener;
 import com.labnex.app.viewmodels.CommitsViewModel;
 
@@ -39,14 +42,14 @@ public class CommitsActivity extends BaseActivity implements BottomSheetListener
 		projectsContext = ProjectsContext.fromIntent(getIntent());
 		resultLimit = getAccount().getMaxPageLimit();
 
-		if (getIntent().getStringExtra("source") != null) {
-			source = getIntent().getStringExtra("source");
+		if (getIntent().getStringExtra(Constants.INTENT_EXTRA_SOURCE) != null) {
+			source = getIntent().getStringExtra(Constants.INTENT_EXTRA_SOURCE);
 		}
-		if (getIntent().getStringExtra("branch") != null) {
-			branch = getIntent().getStringExtra("branch");
+		if (getIntent().getStringExtra(Constants.INTENT_EXTRA_BRANCH) != null) {
+			branch = getIntent().getStringExtra(Constants.INTENT_EXTRA_BRANCH);
 		}
-		mergeRequestIid = getIntent().getIntExtra("mergeRequestIid", 0);
-		projectId = getIntent().getIntExtra("projectId", 0);
+		mergeRequestIid = getIntent().getIntExtra(Constants.INTENT_EXTRA_MERGE_REQUEST_IID, 0);
+		projectId = getIntent().getIntExtra(Constants.INTENT_EXTRA_PROJECT_ID, 0);
 
 		binding.recyclerView.setHasFixedSize(true);
 		binding.recyclerView.setLayoutManager(new LinearLayoutManager(this));

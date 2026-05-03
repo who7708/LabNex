@@ -47,6 +47,7 @@ import com.labnex.app.database.api.UserAccountsApi;
 import com.labnex.app.database.models.Projects;
 import com.labnex.app.database.models.UserAccount;
 import com.labnex.app.databinding.FragmentHomeBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.SharedPrefDB;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.models.broadcast_messages.Messages;
@@ -187,21 +188,21 @@ public class HomeFragment extends Fragment {
 		binding.sectionWork.projectsFrame.setOnClickListener(
 				view -> {
 					Intent intent = new Intent(requireContext(), ProjectsActivity.class);
-					intent.putExtra("source", "projects");
+					intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_PROJECTS);
 					requireContext().startActivity(intent);
 				});
 
 		binding.sectionWork.starredFrame.setOnClickListener(
 				view -> {
 					Intent intent = new Intent(requireContext(), ProjectsActivity.class);
-					intent.putExtra("source", "starred");
+					intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_STARRED);
 					requireContext().startActivity(intent);
 				});
 
 		binding.sectionWork.snippetFrame.setOnClickListener(
 				view -> {
 					Intent intent = new Intent(requireContext(), SnippetsActivity.class);
-					intent.putExtra("source", "snippets");
+					intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_SNIPPETS);
 					requireContext().startActivity(intent);
 				});
 
@@ -217,15 +218,15 @@ public class HomeFragment extends Fragment {
 		binding.sectionWork.issuesFrame.setOnClickListener(
 				view -> {
 					Intent intent = new Intent(ctx, IssuesActivity.class);
-					intent.putExtra("source", "my_issues");
-					intent.putExtra("id", 0);
+					intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MY_ISSUES);
+					intent.putExtra(Constants.INTENT_EXTRA_ID, 0);
 					ctx.startActivity(intent);
 				});
 
 		binding.sectionWork.mergeRequestsFrame.setOnClickListener(
 				view -> {
 					Intent intent = new Intent(ctx, MergeRequestsActivity.class);
-					intent.putExtra("source", "my_merge_requests");
+					intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MY_MERGE_REQUESTS);
 					ctx.startActivity(intent);
 				});
 
@@ -533,8 +534,8 @@ public class HomeFragment extends Fragment {
 										profile -> {
 											Intent intent =
 													new Intent(getContext(), ProfileActivity.class);
-											intent.putExtra("source", "home");
-											intent.putExtra("userId", userDetails.getId());
+											intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_HOME);
+											intent.putExtra(Constants.INTENT_EXTRA_USER_ID, userDetails.getId());
 											startActivity(intent);
 										});
 								binding.userAvatar.setEnabled(true);
@@ -843,13 +844,13 @@ public class HomeFragment extends Fragment {
 							MergeRequests mergeRequest = response.body();
 							createBackStackAndOpenMergeRequest(project, mergeRequest);
 						} else {
-							goToProjectWithSection(project, "merge_request");
+							goToProjectWithSection(project, Constants.SOURCE_MERGE_REQUEST);
 						}
 					}
 
 					@Override
 					public void onFailure(@NonNull Call<MergeRequests> call, @NonNull Throwable t) {
-						goToProjectWithSection(project, "merge_request");
+						goToProjectWithSection(project, Constants.SOURCE_MERGE_REQUEST);
 					}
 				});
 	}
@@ -874,13 +875,13 @@ public class HomeFragment extends Fragment {
 							Issues issue = response.body();
 							createBackStackAndOpenIssue(project, issue);
 						} else {
-							goToProjectWithSection(project, "issue");
+							goToProjectWithSection(project, Constants.SOURCE_ISSUE);
 						}
 					}
 
 					@Override
 					public void onFailure(@NonNull Call<Issues> call, @NonNull Throwable t) {
-						goToProjectWithSection(project, "issue");
+						goToProjectWithSection(project, Constants.SOURCE_ISSUE);
 					}
 				});
 	}
@@ -895,9 +896,9 @@ public class HomeFragment extends Fragment {
 		ctx.startActivity(projectIntent);
 
 		Intent issuesIntent = new Intent(ctx, IssuesActivity.class);
-		issuesIntent.putExtra("project", projectContext);
-		issuesIntent.putExtra("source", "project");
-		issuesIntent.putExtra("id", projectContext.getProjectId());
+		issuesIntent.putExtra(Constants.INTENT_EXTRA_PROJECT, projectContext);
+		issuesIntent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_PROJECT);
+		issuesIntent.putExtra(Constants.INTENT_EXTRA_ID, projectContext.getProjectId());
 		ctx.startActivity(issuesIntent);
 
 		IssueContext issueContext = new IssueContext(issue, projectContext);
@@ -915,9 +916,9 @@ public class HomeFragment extends Fragment {
 		ctx.startActivity(projectIntent);
 
 		Intent mrIntent = new Intent(ctx, MergeRequestsActivity.class);
-		mrIntent.putExtra("project", projectContext);
-		mrIntent.putExtra("source", "mr");
-		mrIntent.putExtra("projectId", projectContext.getProjectId());
+		mrIntent.putExtra(Constants.INTENT_EXTRA_PROJECT, projectContext);
+		mrIntent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MR);
+		mrIntent.putExtra(Constants.INTENT_EXTRA_PROJECT_ID, projectContext.getProjectId());
 		ctx.startActivity(mrIntent);
 
 		MergeRequestContext mrContext = new MergeRequestContext(mergeRequest, projectContext);
@@ -931,8 +932,8 @@ public class HomeFragment extends Fragment {
 		projectContext.saveToDB(ctx);
 
 		Intent projectIntent = projectContext.getIntent(ctx, ProjectDetailActivity.class);
-		projectIntent.putExtra("goToSection", "yes");
-		projectIntent.putExtra("goToSectionType", sectionType);
+		projectIntent.putExtra(Constants.INTENT_EXTRA_GO_TO_SECTION, Constants.VALUE_YES);
+		projectIntent.putExtra(Constants.INTENT_EXTRA_GO_TO_SECTION_TYPE, sectionType);
 		ctx.startActivity(projectIntent);
 	}
 

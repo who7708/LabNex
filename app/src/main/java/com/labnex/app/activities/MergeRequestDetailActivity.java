@@ -32,6 +32,7 @@ import com.labnex.app.contexts.MergeRequestContext;
 import com.labnex.app.contexts.ProjectsContext;
 import com.labnex.app.databinding.ActivityMergeRequestDetailBinding;
 import com.labnex.app.databinding.BottomSheetMergeRequestActionsBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.Markdown;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.helpers.TextDrawable.ColorGenerator;
@@ -233,9 +234,9 @@ public class MergeRequestDetailActivity extends BaseActivity
 		activityMergeRequestDetailBinding.userAvatar.setOnClickListener(
 				profile -> {
 					Intent intent = new Intent(ctx, ProfileActivity.class);
-					intent.putExtra("source", "mr_detail");
+					intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MR_DETAIL);
 					intent.putExtra(
-							"userId", mergeRequestContext.getMergeRequest().getAuthor().getId());
+							Constants.INTENT_EXTRA_USER_ID, mergeRequestContext.getMergeRequest().getAuthor().getId());
 					ctx.startActivity(intent);
 				});
 
@@ -271,9 +272,9 @@ public class MergeRequestDetailActivity extends BaseActivity
 				assigneesView.setOnClickListener(
 						profile -> {
 							Intent intent = new Intent(ctx, ProfileActivity.class);
-							intent.putExtra("source", "mr_detail");
+							intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MR_DETAIL);
 							intent.putExtra(
-									"userId",
+									Constants.INTENT_EXTRA_USER_ID,
 									mergeRequestContext
 											.getMergeRequest()
 											.getAssignees()
@@ -302,9 +303,9 @@ public class MergeRequestDetailActivity extends BaseActivity
 							&& mergeRequestContext.getProjects() != null
 							&& mergeRequestContext.getMergeRequest() != null) {
 						Bundle bsBundle = new Bundle();
-						bsBundle.putInt("projectId", projectId);
+						bsBundle.putInt(Constants.INTENT_EXTRA_PROJECT_ID, projectId);
 						bsBundle.putInt(
-								"mergeRequestIid",
+								Constants.INTENT_EXTRA_MERGE_REQUEST_IID,
 								mergeRequestContext.getMergeRequest().getIid());
 						MergeRequestDiffsBottomSheet bottomSheet = new MergeRequestDiffsBottomSheet();
 						bottomSheet.setArguments(bsBundle);
@@ -342,10 +343,10 @@ public class MergeRequestDetailActivity extends BaseActivity
 							new ProjectsContext(
 									mergeRequestContext.getProjects().getProject(), ctx);
 					Intent intent = project.getIntent(ctx, CommitsActivity.class);
-					intent.putExtra("source", "mr");
+					intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MR);
 					intent.putExtra(
-							"mergeRequestIid", mergeRequestContext.getMergeRequest().getIid());
-					intent.putExtra("projectId", projectId);
+							Constants.INTENT_EXTRA_MERGE_REQUEST_IID, mergeRequestContext.getMergeRequest().getIid());
+					intent.putExtra(Constants.INTENT_EXTRA_PROJECT_ID, projectId);
 					ctx.startActivity(intent);
 					bottomSheetDialog.dismiss();
 				});
@@ -354,8 +355,8 @@ public class MergeRequestDetailActivity extends BaseActivity
 				v -> {
 					if (mergeRequestContext != null && mergeRequestContext.getProjects() != null && mergeRequestContext.getMergeRequest() != null) {
 						Bundle bsBundle = new Bundle();
-						bsBundle.putInt("projectId", projectId);
-						bsBundle.putInt("mergeRequestIid", mergeRequestContext.getMergeRequest().getIid());
+						bsBundle.putInt(Constants.INTENT_EXTRA_PROJECT_ID, projectId);
+						bsBundle.putInt(Constants.INTENT_EXTRA_MERGE_REQUEST_IID, mergeRequestContext.getMergeRequest().getIid());
 						MergeRequestDiffsBottomSheet bottomSheet = new MergeRequestDiffsBottomSheet();
 						bottomSheet.setArguments(bsBundle);
 						bottomSheet.show(getSupportFragmentManager(), "mergeRequestDiffsBottomSheet");
@@ -465,9 +466,9 @@ public class MergeRequestDetailActivity extends BaseActivity
 	private void initComment() {
 
 		Bundle bsBundle = new Bundle();
-		bsBundle.putString("source", "mr_comment");
-		bsBundle.putInt("projectId", mergeRequestContext.getProjects().getProjectId());
-		bsBundle.putInt("mergeRequestIid", mergeRequestContext.getMergeRequestIndex());
+		bsBundle.putString(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MR_COMMENT);
+		bsBundle.putInt(Constants.INTENT_EXTRA_PROJECT_ID, mergeRequestContext.getProjects().getProjectId());
+		bsBundle.putInt(Constants.INTENT_EXTRA_MERGE_REQUEST_IID, mergeRequestContext.getMergeRequestIndex());
 		CommentOnIssueBottomSheet bottomSheet = new CommentOnIssueBottomSheet();
 		bottomSheet.setArguments(bsBundle);
 		bottomSheet.show(getSupportFragmentManager(), "commentOnMergeRequestBottomSheet");

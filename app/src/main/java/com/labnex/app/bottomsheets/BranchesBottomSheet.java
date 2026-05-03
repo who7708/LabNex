@@ -24,6 +24,7 @@ import com.labnex.app.R;
 import com.labnex.app.activities.BaseActivity;
 import com.labnex.app.adapters.BranchesAdapter;
 import com.labnex.app.databinding.BottomSheetBranchesBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.interfaces.BottomSheetListener;
 import com.labnex.app.viewmodels.BranchesViewModel;
 
@@ -89,9 +90,9 @@ public class BranchesBottomSheet extends BottomSheetDialogFragment
 
 		branchesViewModel = new ViewModelProvider(this).get(BranchesViewModel.class);
 
-		projectId = requireArguments().getInt("projectId", 0);
-		type = requireArguments().getString("type");
-		source = requireArguments().getString("source");
+		projectId = requireArguments().getInt(Constants.INTENT_EXTRA_PROJECT_ID, 0);
+		type = requireArguments().getString(Constants.INTENT_EXTRA_TYPE);
+		source = requireArguments().getString(Constants.INTENT_EXTRA_SOURCE);
 		resultLimit = ((BaseActivity) requireContext()).getAccount().getMaxPageLimit();
 
 		bottomSheetBranchesBinding.closeBs.setOnClickListener(close -> dismiss());
@@ -137,11 +138,11 @@ public class BranchesBottomSheet extends BottomSheetDialogFragment
 	@Override
 	public void onClickItem(String branch) {
 
-		if (source.equalsIgnoreCase("project_detail")) {
+		if (source.equalsIgnoreCase(Constants.SOURCE_PROJECT_DETAIL)) {
 			UpdateInterface.updateDataListener(branch, type);
-		} else if (source.equalsIgnoreCase("create_mr")) {
+		} else if (source.equalsIgnoreCase(Constants.SOURCE_CREATE_MR)) {
 			MrUpdateInterface.mrUpdateDataListener(branch, type);
-		} else if (source.equalsIgnoreCase("create_file")) {
+		} else if (source.equalsIgnoreCase(Constants.SOURCE_CREATE_FILE)) {
 			CreateFileUpdateInterface.createFileUpdateDataListener(branch, type);
 		}
 		dismiss();
