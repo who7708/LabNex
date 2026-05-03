@@ -47,6 +47,7 @@
     <string name="remove_all_accounts">移除所有账户</string>
     <string name="remove_all_accounts_from_app_message">这将从应用程序中删除所有帐户，包括项目数据、个人笔记等</string>
     <string name="account_token_expires_at">令牌将于 %1$s 过期</string>
+    <string name="account_token_no_expiry">令牌永不过期</string>
     <string name="remove_account_from_app_title">移除帐户</string>
     <string name="remove_account_from_app_message">您确定要从应用中移除此帐户吗？\n\n 这将删除在应用程序上与此账户相关的所有数据。</string>
     <string name="remove_account_from_app_success">账户移除成功</string>

@@ -10,8 +10,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.labnex.app.R;
@@ -23,9 +25,11 @@ import com.labnex.app.helpers.CheckAuthorizationStatus;
 import com.labnex.app.helpers.SharedPrefDB;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.helpers.Utils;
-import io.mikael.urlbuilder.UrlBuilder;
+
 import java.util.List;
 import java.util.Objects;
+
+import io.mikael.urlbuilder.UrlBuilder;
 
 /**
  * @author mmarif
@@ -86,10 +90,15 @@ public class UserAccountsAdapter
 			holder.deleteAccount.setVisibility(View.VISIBLE);
 		}
 
-		holder.tokenExpiresAt.setText(
-				String.format(
-						context.getResources().getString(R.string.account_token_expires_at),
-						currentItem.getTokenExpiry()));
+		String tokenExpiry = currentItem.getTokenExpiry();
+		if (tokenExpiry == null || tokenExpiry.isEmpty()) {
+			holder.tokenExpiresAt.setText(R.string.account_token_no_expiry);
+		} else {
+			holder.tokenExpiresAt.setText(
+					String.format(
+							context.getResources().getString(R.string.account_token_expires_at),
+							tokenExpiry));
+		}
 	}
 
 	@Override
