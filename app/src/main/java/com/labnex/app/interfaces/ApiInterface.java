@@ -162,7 +162,10 @@ public interface ApiInterface {
 
 	@GET("projects/{id}/repository/branches") // get project branches
 	Call<List<Branches>> getProjectBranches(
-			@Path("id") int id, @Query("per_page") int per_page, @Query("page") int page);
+			@Path("id") int id,
+			@Query("search") String search,
+			@Query("per_page") int per_page,
+			@Query("page") int page);
 
 	@POST("projects/{id}/repository/branches") // create a branch
 	Call<Branches> createBranch(

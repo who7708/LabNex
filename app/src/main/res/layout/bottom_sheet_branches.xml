@@ -39,30 +39,6 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/search_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/search"
-        app:endIconMode="custom"
-        app:endIconDrawable="@drawable/ic_search"
-        app:endIconContentDescription="@string/search"
-        app:endIconTint="?attr/iconsColor"
-        android:layout_marginTop="@dimen/dimen8dp"
-        android:layout_marginBottom="@dimen/dimen4dp"
-        android:layout_gravity="center_vertical">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/search"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:autofillHints="@string/search"
-            android:inputType="text"
-            android:singleLine="true"
-            android:textSize="@dimen/dimen14sp" />
-
-    </com.google.android.material.textfield.TextInputLayout>
-
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progress_bar"
         android:layout_width="match_parent"
@@ -90,9 +66,37 @@
         android:visibility="gone"
         layout="@layout/nothing_found" />
 
-    <View
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/search_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/typing"
+        android:visibility="gone"
+        android:textSize="@dimen/dimen12sp"
+        android:textColor="?attr/colorPrimary"
+        android:layout_marginBottom="@dimen/dimen4dp" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/search_layout"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_height="wrap_content"
+        android:hint="@string/search"
+        app:endIconMode="custom"
+        app:endIconDrawable="@drawable/ic_search"
+        app:endIconContentDescription="@string/search"
+        app:endIconTint="?attr/iconsColor"
+        android:layout_marginBottom="@dimen/dimen4dp"
+        android:layout_gravity="center_vertical">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/search"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="@string/search"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textSize="@dimen/dimen14sp" />
+
+    </com.google.android.material.textfield.TextInputLayout>
 
 </LinearLayout>
