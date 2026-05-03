@@ -19,6 +19,7 @@ import com.labnex.app.bottomsheets.GroupDetailBottomSheet;
 import com.labnex.app.clients.RetrofitClient;
 import com.labnex.app.databinding.ActivityGroupDetailsBinding;
 import com.labnex.app.databinding.BottomSheetGroupActionsBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.helpers.TextDrawable.ColorGenerator;
 import com.labnex.app.helpers.TextDrawable.TextDrawable;
@@ -81,8 +82,8 @@ public class GroupDetailActivity extends BaseActivity implements BottomSheetList
 		view.setOnClickListener(
 				v -> {
 					Intent intent = new Intent(ctx, targetActivity);
-					intent.putExtra("source", "group");
-					intent.putExtra("id", id);
+					intent.putExtra(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_GROUP);
+					intent.putExtra(Constants.INTENT_EXTRA_PROJECT_ID, id);
 					ctx.startActivity(intent);
 				});
 	}
@@ -97,8 +98,8 @@ public class GroupDetailActivity extends BaseActivity implements BottomSheetList
 		sheetBinding.labelsItem.setOnClickListener(
 				v -> {
 					Bundle bsBundle = new Bundle();
-					bsBundle.putString("source", "labels");
-					bsBundle.putInt("groupId", groupId);
+					bsBundle.putString(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_LABELS);
+					bsBundle.putInt(Constants.INTENT_EXTRA_GROUP_ID, groupId);
 					GroupDetailBottomSheet bottomSheet = new GroupDetailBottomSheet();
 					bottomSheet.setArguments(bsBundle);
 					bottomSheet.show(getSupportFragmentManager(), "groupDetailBottomSheet");
@@ -108,8 +109,8 @@ public class GroupDetailActivity extends BaseActivity implements BottomSheetList
 		sheetBinding.membersItem.setOnClickListener(
 				v -> {
 					Bundle bsBundle = new Bundle();
-					bsBundle.putString("source", "members");
-					bsBundle.putInt("groupId", groupId);
+					bsBundle.putString(Constants.INTENT_EXTRA_SOURCE, Constants.SOURCE_MEMBERS);
+					bsBundle.putInt(Constants.INTENT_EXTRA_GROUP_ID, groupId);
 					GroupDetailBottomSheet bottomSheet = new GroupDetailBottomSheet();
 					bottomSheet.setArguments(bsBundle);
 					bottomSheet.show(getSupportFragmentManager(), "groupDetailBottomSheet");

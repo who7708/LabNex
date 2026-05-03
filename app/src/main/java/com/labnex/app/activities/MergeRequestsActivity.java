@@ -17,6 +17,7 @@ import com.labnex.app.adapters.MergeRequestsAdapter;
 import com.labnex.app.contexts.ProjectsContext;
 import com.labnex.app.databinding.ActivityMergeRequestsBinding;
 import com.labnex.app.databinding.BottomSheetMergeRequestsMenuBinding;
+import com.labnex.app.helpers.Constants;
 import com.labnex.app.helpers.Snackbar;
 import com.labnex.app.viewmodels.MergeRequestsViewModel;
 
@@ -38,7 +39,7 @@ public class MergeRequestsActivity extends BaseActivity
 	private int id;
 	public ProjectsContext projectsContext;
 	public static boolean updateMergeRequestList = false;
-	private String filter = "opened";
+	private String filter = Constants.STATE_OPENED;
 	private String searchQuery = "";
 
 	@Override
@@ -53,17 +54,17 @@ public class MergeRequestsActivity extends BaseActivity
 
 		CreateMergeRequestActivity.setUpdateListener(this);
 
-		if (getIntent().getStringExtra("source") != null) {
-			source = getIntent().getStringExtra("source");
+		if (getIntent().getStringExtra(Constants.INTENT_EXTRA_SOURCE) != null) {
+			source = getIntent().getStringExtra(Constants.INTENT_EXTRA_SOURCE);
 		}
-		id = getIntent().getIntExtra("projectId", 0);
+		id = getIntent().getIntExtra(Constants.INTENT_EXTRA_PROJECT_ID, 0);
 
-		if ("mr".equals(source)) {
+		if (Constants.SOURCE_MR.equals(source)) {
 			projectsContext = ProjectsContext.fromIntent(getIntent());
-			scope = "all";
+			scope = Constants.SCOPE_ALL;
 		} else {
 			projectsContext = null;
-			scope = "created_by_me";
+			scope = Constants.SCOPE_CREATED_BY_ME;
 		}
 
 		binding.bottomAppBar.setNavigationOnClickListener(bottomAppBar -> finish());
@@ -82,11 +83,11 @@ public class MergeRequestsActivity extends BaseActivity
 					return false;
 				});
 
-		if ("my_merge_requests".equals(source)
-				|| "group".equals(source)
+		if (Constants.SOURCE_MY_MERGE_REQUESTS.equals(source)
+				|| Constants.SOURCE_GROUP.equals(source)
 				|| (projectsContext != null && projectsContext.getProject().isArchived())) {
 			binding.newMergeRequest.setVisibility(View.GONE);
-		} else if ("mr".equals(source) && projectsContext != null) {
+		} else if (Constants.SOURCE_MR.equals(source) && projectsContext != null) {
 			binding.newMergeRequest.setOnClickListener(
 					accounts -> {
 						ProjectsContext project =
@@ -136,11 +137,11 @@ public class MergeRequestsActivity extends BaseActivity
 		sheetBinding.search.setText(searchQuery);
 
 		ChipGroup scopeChipGroup = sheetBinding.mergeRequestScopeChips;
-		if ("all".equals(scope)) {
+		if (Constants.SCOPE_ALL.equals(scope)) {
 			sheetBinding.chipScopeAll.setChecked(true);
-		} else if ("created_by_me".equals(scope)) {
+		} else if (Constants.SCOPE_CREATED_BY_ME.equals(scope)) {
 			sheetBinding.chipScopeCreatedByMe.setChecked(true);
-		} else if ("assigned_to_me".equals(scope)) {
+		} else if (Constants.SCOPE_ASSIGNED_TO_ME.equals(scope)) {
 			sheetBinding.chipScopeAssignedToMe.setChecked(true);
 		}
 
@@ -149,11 +150,11 @@ public class MergeRequestsActivity extends BaseActivity
 					page = 1;
 					binding.progressBar.setVisibility(View.VISIBLE);
 					if (checkedIds.contains(R.id.chip_scope_all)) {
-						scope = "all";
+						scope = Constants.SCOPE_ALL;
 					} else if (checkedIds.contains(R.id.chip_scope_created_by_me)) {
-						scope = "created_by_me";
+						scope = Constants.SCOPE_CREATED_BY_ME;
 					} else if (checkedIds.contains(R.id.chip_scope_assigned_to_me)) {
-						scope = "assigned_to_me";
+						scope = Constants.SCOPE_ASSIGNED_TO_ME;
 					}
 					searchQuery =
 							Objects.requireNonNull(sheetBinding.search.getText()).toString().trim();
@@ -162,9 +163,9 @@ public class MergeRequestsActivity extends BaseActivity
 				});
 
 		ChipGroup chipGroup = sheetBinding.mergeRequestFilterChips;
-		if ("opened".equals(filter)) {
+		if (Constants.STATE_OPENED.equals(filter)) {
 			sheetBinding.chipOpened.setChecked(true);
-		} else if ("merged".equals(filter)) {
+		} else if (Constants.STATE_MERGED.equals(filter)) {
 			sheetBinding.chipMerged.setChecked(true);
 		} else {
 			sheetBinding.chipClosed.setChecked(true);
@@ -175,11 +176,11 @@ public class MergeRequestsActivity extends BaseActivity
 					page = 1;
 					binding.progressBar.setVisibility(View.VISIBLE);
 					if (checkedIds.contains(R.id.chip_opened)) {
-						filter = "opened";
+						filter = Constants.STATE_OPENED;
 					} else if (checkedIds.contains(R.id.chip_merged)) {
-						filter = "merged";
+						filter = Constants.STATE_MERGED;
 					} else if (checkedIds.contains(R.id.chip_closed)) {
-						filter = "closed";
+						filter = Constants.STATE_CLOSED;
 					}
 					searchQuery =
 							Objects.requireNonNull(sheetBinding.search.getText()).toString().trim();
