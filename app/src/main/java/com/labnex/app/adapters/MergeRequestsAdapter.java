@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.labnex.app.R;
 import com.labnex.app.activities.MergeRequestDetailActivity;
@@ -203,8 +203,7 @@ public class MergeRequestsAdapter extends RecyclerView.Adapter<RecyclerView.View
 
 			if (mergeRequests.getAuthor() != null
 					&& mergeRequests.getAuthor().getAvatarUrl() != null) {
-				Glide.with(itemView.getContext())
-						.load(mergeRequests.getAuthor().getAvatarUrl())
+				ImageLoader.loadWithAuth(itemView.getContext(), mergeRequests.getAuthor().getAvatarUrl())
 						.diskCacheStrategy(DiskCacheStrategy.ALL)
 						.placeholder(R.drawable.ic_spinner)
 						.centerCrop()

@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.labnex.app.R;
 import com.labnex.app.activities.ProfileActivity;
@@ -124,8 +124,7 @@ public class StarsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> 
 			name.setText(stars.getUser().getName());
 			userId.setText(stars.getUser().getUsername());
 
-			Glide.with(itemView.getContext())
-					.load(stars.getUser().getAvatarUrl())
+			ImageLoader.loadWithAuth(itemView.getContext(), stars.getUser().getAvatarUrl())
 					.diskCacheStrategy(DiskCacheStrategy.ALL)
 					.placeholder(R.drawable.ic_spinner)
 					.centerCrop()

@@ -18,7 +18,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.labnex.app.R;
@@ -524,8 +524,7 @@ public class HomeFragment extends Fragment {
 								((BaseActivity) requireActivity())
 										.getAccount()
 										.setUserInfo(userDetails);
-								Glide.with(requireContext())
-										.load(userDetails.getAvatarUrl())
+								ImageLoader.loadWithAuth(requireContext(), userDetails.getAvatarUrl())
 										.diskCacheStrategy(DiskCacheStrategy.ALL)
 										.placeholder(R.drawable.ic_spinner)
 										.centerCrop()

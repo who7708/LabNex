@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.labnex.app.R;
@@ -175,8 +175,7 @@ public class GroupDetailActivity extends BaseActivity implements BottomSheetList
 
 								if (groupDetails.getAvatarUrl() != null) {
 
-									Glide.with(ctx)
-											.load(groupDetails.getAvatarUrl())
+									ImageLoader.loadWithAuth(ctx, groupDetails.getAvatarUrl())
 											.diskCacheStrategy(DiskCacheStrategy.ALL)
 											.placeholder(R.drawable.ic_spinner)
 											.centerCrop()

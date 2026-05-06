@@ -12,7 +12,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.bottomappbar.BottomAppBar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -77,8 +77,7 @@ public class SnippetsAdapter extends RecyclerView.Adapter<SnippetsAdapter.Snippe
 				});
 
 		if (snippet.getAuthor() != null && snippet.getAuthor().getAvatarUrl() != null) {
-			Glide.with(context)
-					.load(snippet.getAuthor().getAvatarUrl())
+			ImageLoader.loadWithAuth(context, snippet.getAuthor().getAvatarUrl())
 					.diskCacheStrategy(DiskCacheStrategy.ALL)
 					.placeholder(R.drawable.ic_spinner)
 					.centerCrop()

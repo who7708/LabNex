@@ -14,7 +14,7 @@ import androidx.core.content.res.ResourcesCompat;
 import androidx.core.text.HtmlCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
@@ -161,8 +161,7 @@ public class IssueDetailActivity extends BaseActivity
 
 		if (issue.getIssue().getAuthor().getAvatarUrl() != null) {
 
-			Glide.with(ctx)
-					.load(issue.getIssue().getAuthor().getAvatarUrl())
+			ImageLoader.loadWithAuth(ctx, issue.getIssue().getAuthor().getAvatarUrl())
 					.diskCacheStrategy(DiskCacheStrategy.ALL)
 					.placeholder(R.drawable.ic_spinner)
 					.centerCrop()
@@ -236,8 +235,7 @@ public class IssueDetailActivity extends BaseActivity
 
 				ImageView assigneesView = new ImageView(ctx);
 
-				Glide.with(ctx)
-						.load(issue.getIssue().getAssignees().get(i).getAvatarUrl())
+				ImageLoader.loadWithAuth(ctx, issue.getIssue().getAssignees().get(i).getAvatarUrl())
 						.diskCacheStrategy(DiskCacheStrategy.ALL)
 						.placeholder(R.drawable.ic_spinner)
 						.centerCrop()

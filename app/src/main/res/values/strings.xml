@@ -57,6 +57,10 @@
     <string name="settings_saved">设置已保存</string>
     <string name="settings_language_selector_dialog_title">选择语言</string>
     <string name="settings_biometric_header">启用生物识别验证</string>
+    <string name="settings_cookie_header">图片 Cookie</string>
+    <string name="settings_cookie_empty">未设置</string>
+    <string name="settings_cookie_set">已设置</string>
+    <string name="settings_cookie_hint">粘贴从浏览器复制的 Cookie</string>
     <string name="biometric_auth_title">生物识别认证</string>
     <string name="biometric_auth_sub_title">使用您的生物识别凭证解锁</string>
     <string name="biometric_not_supported">此设备不支持生物识别功能</string>

@@ -21,10 +21,12 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.biometric.BiometricManager;
 
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 import com.labnex.app.R;
 import com.labnex.app.bottomsheets.AppSettingsBottomSheet;
 import com.labnex.app.bottomsheets.BackupBottomSheet;
@@ -52,6 +54,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Locale;
+import java.util.Objects;
 
 import io.mikael.urlbuilder.UrlBuilder;
 
@@ -149,8 +152,7 @@ public class AppSettingsActivity extends BaseActivity
 			}
 
 			if (getAccount().getUserInfo() != null) {
-				Glide.with(ctx)
-						.load(getAccount().getUserInfo().getAvatarUrl())
+				ImageLoader.loadWithAuth(ctx, getAccount().getUserInfo().getAvatarUrl())
 						.diskCacheStrategy(DiskCacheStrategy.ALL)
 						.placeholder(R.drawable.ic_spinner)
 						.centerCrop()
@@ -404,6 +406,77 @@ public class AppSettingsActivity extends BaseActivity
 						binding.sectionSecurity.switchBiometric.setChecked(
 								!binding.sectionSecurity.switchBiometric.isChecked()));
 		// biometric switcher
+
+		// cookie setting
+		String savedCookie = SharedPrefDB.getInstance(ctx).getString("gitlab_cookie");
+		binding.sectionSecurity.cookieStatus.setText(
+				savedCookie.isEmpty()
+						? getString(R.string.settings_cookie_empty)
+						: getString(R.string.settings_cookie_set));
+
+		binding.sectionSecurity.cookieFrameCard.setOnClickListener(
+				v -> {
+					TextInputLayout inputLayout = new TextInputLayout(AppSettingsActivity.this);
+					inputLayout.setPadding(
+							(int) getResources().getDimensionPixelSize(R.dimen.dimen16dp),
+							0,
+							(int) getResources().getDimensionPixelSize(R.dimen.dimen16dp),
+							0);
+					TextInputEditText input = new TextInputEditText(inputLayout.getContext());
+					input.setText(savedCookie);
+					input.setHint(R.string.settings_cookie_hint);
+					inputLayout.addView(input);
+
+					MaterialAlertDialogBuilder dialogBuilder =
+							new MaterialAlertDialogBuilder(AppSettingsActivity.this)
+									.setTitle(R.string.settings_cookie_header)
+									.setView(inputLayout)
+									.setPositiveButton(
+											R.string.save,
+											(dialog, which) -> {
+												String cookie =
+													Objects.requireNonNull(
+																input.getText())
+															.toString()
+															.trim();
+												SharedPrefDB.getInstance(ctx)
+														.putString("gitlab_cookie", cookie);
+												binding.sectionSecurity.cookieStatus.setText(
+														cookie.isEmpty()
+															? getString(
+																	R.string
+																		.settings_cookie_empty)
+															: getString(
+																	R.string
+																		.settings_cookie_set));
+												Snackbar.info(
+														AppSettingsActivity.this,
+														findViewById(R.id.bottom_app_bar),
+														getString(R.string.settings_saved));
+											})
+									.setNegativeButton(R.string.cancel, null)
+									.setNeutralButton(
+											R.string.clear,
+											(dialog, which) -> {
+												SharedPrefDB.getInstance(ctx)
+														.remove("gitlab_cookie");
+												binding.sectionSecurity
+														.cookieStatus
+														.setText(
+																getString(
+																		R.string
+																			.settings_cookie_empty));
+												Snackbar.info(
+														AppSettingsActivity.this,
+														findViewById(R.id.bottom_app_bar),
+														getString(
+																	R.string
+																			.settings_saved));
+											});
+					MaterialAlertDialogBuilder dialog = dialogBuilder;
+					dialog.create().show();
+				});
+		// cookie setting
 
 		// backup and restore
 		binding.sectionBackup.backupFrameCard.setOnClickListener(

@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.labnex.app.R;
 import com.labnex.app.activities.ProfileActivity;
@@ -131,8 +131,7 @@ public class MembersAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
 			name.setText(user.getFullName());
 			userId.setText(user.getUsername());
 
-			Glide.with(itemView.getContext())
-					.load(user.getAvatarUrl())
+			ImageLoader.loadWithAuth(itemView.getContext(), user.getAvatarUrl())
 					.diskCacheStrategy(DiskCacheStrategy.ALL)
 					.placeholder(R.drawable.ic_spinner)
 					.centerCrop()

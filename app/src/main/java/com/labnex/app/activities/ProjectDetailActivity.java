@@ -16,7 +16,7 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
@@ -421,8 +421,7 @@ public class ProjectDetailActivity extends BaseActivity
 												.getVisibility()
 												.equalsIgnoreCase("public")) {
 
-									Glide.with(ctx)
-											.load(projectDetails.getAvatarUrl())
+									ImageLoader.loadWithAuth(ctx, projectDetails.getAvatarUrl())
 											.diskCacheStrategy(DiskCacheStrategy.ALL)
 											.placeholder(R.drawable.ic_spinner)
 											.centerCrop()

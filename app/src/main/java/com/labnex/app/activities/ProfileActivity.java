@@ -3,7 +3,7 @@ package com.labnex.app.activities;
 import android.os.Bundle;
 import android.view.View;
 import androidx.annotation.NonNull;
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.labnex.app.R;
 import com.labnex.app.clients.RetrofitClient;
@@ -56,8 +56,7 @@ public class ProfileActivity extends BaseActivity {
 
 								assert user != null;
 
-								Glide.with(ctx)
-										.load(user.getAvatarUrl())
+								ImageLoader.loadWithAuth(ctx, user.getAvatarUrl())
 										.diskCacheStrategy(DiskCacheStrategy.ALL)
 										.placeholder(R.drawable.ic_spinner)
 										.centerCrop()

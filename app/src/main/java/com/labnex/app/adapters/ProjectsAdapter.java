@@ -12,7 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.labnex.app.R;
 import com.labnex.app.activities.ProjectDetailActivity;
@@ -196,8 +196,7 @@ public class ProjectsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolde
 					&& projects.getVisibility() != null
 					&& projects.getVisibility().equalsIgnoreCase("public")) {
 
-				Glide.with(itemView.getContext())
-						.load(projects.getAvatarUrl())
+				ImageLoader.loadWithAuth(itemView.getContext(), projects.getAvatarUrl())
 						.diskCacheStrategy(DiskCacheStrategy.ALL)
 						.placeholder(R.drawable.ic_spinner)
 						.centerCrop()

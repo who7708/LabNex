@@ -17,7 +17,7 @@ import androidx.core.text.HtmlCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import com.bumptech.glide.Glide;
+import com.labnex.app.helpers.ImageLoader;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners;
 import com.bumptech.glide.request.RequestOptions;
@@ -181,8 +181,7 @@ public class MergeRequestDetailActivity extends BaseActivity
 
 		if (mergeRequestContext.getMergeRequest().getAuthor().getAvatarUrl() != null) {
 
-			Glide.with(ctx)
-					.load(mergeRequestContext.getMergeRequest().getAuthor().getAvatarUrl())
+			ImageLoader.loadWithAuth(ctx, mergeRequestContext.getMergeRequest().getAuthor().getAvatarUrl())
 					.diskCacheStrategy(DiskCacheStrategy.ALL)
 					.placeholder(R.drawable.ic_spinner)
 					.centerCrop()
@@ -252,8 +251,8 @@ public class MergeRequestDetailActivity extends BaseActivity
 
 				ImageView assigneesView = new ImageView(ctx);
 
-				Glide.with(ctx)
-						.load(
+				ImageLoader.loadWithAuth(
+							ctx,
 								mergeRequestContext
 										.getMergeRequest()
 										.getAssignees()
