@@ -1,0 +1,6 @@
+8.0.1
+
+🐛 Bug Fixes
+- Fix crashes related to themes on older Android versions
+
+Release Notes: https://github.com/labnex/LabNex/releases
